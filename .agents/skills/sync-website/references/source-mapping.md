@@ -22,7 +22,7 @@ Reference for the `sync-website` skill. Read relevant sections when translating 
 | `html/projects.css` | `_quarto.yml` resource copy | Bump `?v=YYYYMMDD` on `<link>` in `projects/projects-page.qmd` | `_site/html/projects.css`, `_site/projects/projects-page.html` |
 | `html/timeline.css` | `_quarto.yml` resource copy | Bump `?v=YYYYMMDD` on `<link>` in `speaking/speaking-page.qmd` | `_site/html/timeline.css`, `_site/speaking/speaking-page.html` |
 | `html/software.css` | `_quarto.yml` resource copy | Bump `?v=YYYYMMDD` on `<link>` in `software/software-page.qmd` | `_site/html/software.css`, `_site/software/software-page.html` |
-| `html/styles.scss`, `html/editorial.css`, `_quarto.yml`, `_variables.yml`, `html/seo.html`, `.github/workflows/weekly-publish.yml` | Global Quarto config / CI | Full rebuild required (workflow runs weekly Tuesday 06:00 UTC + `workflow_dispatch` on `main`; Pages source must be GitHub Actions) | Entire `_site/` & direct GitHub Pages deployment; no `gh-pages` update |
+| `html/styles.scss`, `html/editorial.css`, `_quarto.yml`, `_variables.yml`, `html/seo.html`, `.github/workflows/weekly-publish.yml` | Global Quarto config / CI | Full rebuild required (workflow runs on push to `main`, weekly Tuesday 06:00 UTC, + `workflow_dispatch`; Pages source must be GitHub Actions) | Entire `_site/` & direct GitHub Pages deployment; no `gh-pages` update |
 | `index.qmd`, `404.qmd`, `license/index.qmd`, `img/*` | Direct Quarto render | Check `_site/index.html` hero CTA / links | Matching HTML + `_site/img/*` |
 
 ---

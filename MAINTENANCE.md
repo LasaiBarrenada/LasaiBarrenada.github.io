@@ -1,6 +1,6 @@
 # Website Maintenance Guide
 
-Personal academic website built with [Quarto](https://quarto.org/) in a crisp, restrained **Editorial Academic Blue** design system (inspired by Odei Barreñada's Quarto academic site).  
+Personal academic website built with [Quarto](https://quarto.org/) in a crisp, restrained **Editorial Academic Blue** design system.  
 **Live URL:** https://lasaibarrenada.github.io/  
 **Source repo:** https://github.com/LasaiBarrenada/LasaiBarrenada.github.io/
 
@@ -58,7 +58,7 @@ quarto preview
 ```
 
 **Weekly automated updates (GitHub Actions):**
-- Commit and push the workflow and all required site sources to `main`. In **Settings → Pages**, set the source to **GitHub Actions**. The workflow runs every **Tuesday at 06:00 UTC** and can also be started from **Actions → Weekly Website Update & Publish → Run workflow**, selecting `main`.
+- Commit and push the workflow and all required site sources to `main`. In **Settings → Pages**, set the source to **GitHub Actions**. The workflow runs automatically on every push to `main`, every **Tuesday at 06:00 UTC**, and can also be started manually from **Actions → Weekly Website Update & Publish → Run workflow**, selecting `main`.
 - It renders `cv/CV.qmd` as lowercase `cv/cv.pdf`, rebuilds the site with `FORCE_PUB_SYNC=1`, runs `verify_site.R`, and deploys `_site/` directly to GitHub Pages only if verification succeeds. It does not update `main` or the `gh-pages` branch. Optionally add an `OPENALEX_API_KEY` repository Actions secret for OpenAlex; no personal access token is required for deployment. The publication sync may retain the checked-in cache if OpenAlex is unavailable; inspect the run logs for warnings.
 - GitHub may delay scheduled runs or disable them after 60 days of repository inactivity. Check the Actions tab for failures and re-enable the schedule if needed.
 

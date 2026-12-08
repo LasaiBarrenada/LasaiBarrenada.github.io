@@ -1,6 +1,9 @@
 name: Weekly Website Update & Publish
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     # Runs every Tuesday at 06:00 UTC
     - cron: "0 6 * * 2"
@@ -58,8 +61,21 @@ jobs:
           SKIP_PUB_SYNC: "1"
         run: |
           quarto render cv/CV.qmd --output cv.pdf
-          cp cv.pdf "$RUNNER_TEMP/cv.pdf"
-          cp cv.pdf cv/cv.pdf
+          if [ -f _site/cv.pdf ]; then
+            PDF_PATH="_site/cv.pdf"
+          elif [ -f _site/cv/cv.pdf ]; then
+            PDF_PATH="_site/cv/cv.pdf"
+          elif [ -f cv/cv.pdf ]; then
+            PDF_PATH="cv/cv.pdf"
+          elif [ -f cv.pdf ]; then
+            PDF_PATH="cv.pdf"
+          else
+            echo "Could not locate rendered cv.pdf" >&2
+            exit 1
+          fi
+          cp "$PDF_PATH" "$RUNNER_TEMP/cv.pdf"
+          cp "$PDF_PATH" cv/cv.pdf
+          rm -f _site/cv.pdf
 
       - name: Render full website (fresh OpenAlex sync)
         env:
@@ -68,6 +84,7 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           quarto render
+          mkdir -p _site/cv
           cp "$RUNNER_TEMP/cv.pdf" cv/cv.pdf
           cp "$RUNNER_TEMP/cv.pdf" _site/cv/cv.pdf
 

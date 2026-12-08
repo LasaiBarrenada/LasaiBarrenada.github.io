@@ -24,7 +24,7 @@ Personal academic Quarto website for Lasai Barreñada, a medical statistician at
 ```
 _quarto.yml                  # Site config: white navbar, footer, cosmo + styles.scss + editorial.css, pre-render sync, search:false
 _variables.yml               # Global variables: last_updated + OpenAlex & collaboration metrics (pub_count, career_citations, h_index, collab_*, last_synced)
-.github/workflows/weekly-publish.yml # Weekly Tuesday 06:00 UTC + manual workflow_dispatch build, verify & direct Pages deploy
+.github/workflows/weekly-publish.yml # Push to main, weekly Tuesday 06:00 UTC + manual workflow_dispatch build, verify & direct Pages deploy
 .agents/skills/sync-website/ # Workspace skill to detect manual changes & rebuild full site
 scripts/
   sync-publications.ts       # Deno pre-render script: OpenAlex + ORCID sync, deduplication, topics, metrics & KU Leuven global collaboration map data
@@ -101,7 +101,7 @@ quarto render             # syncs OpenAlex cache & builds _site/
 quarto preview            # local hot-reload at localhost:22222
 quarto publish gh-pages   # manual branch deployment; requires Pages source set to gh-pages
 ```
-The weekly workflow deploys directly using GitHub Pages Actions (Settings → Pages → Source: GitHub Actions), not the `gh-pages` branch. Push all required sources to `main`; run it manually from Actions on `main` or wait for Tuesday 06:00 UTC. It verifies the freshly rendered lowercase CV PDF and site before deployment; OpenAlex failures may retain the checked-in cache. An `OPENALEX_API_KEY` Actions secret is optional. See `MAINTENANCE.md` for setup and scheduling caveats.
+The weekly workflow deploys directly using GitHub Pages Actions (Settings → Pages → Source: GitHub Actions), not the `gh-pages` branch. Push all required sources to `main`; it triggers automatically on every push to `main`, runs weekly at Tuesday 06:00 UTC, or can be started manually from Actions on `main`. It verifies the freshly rendered lowercase CV PDF and site before deployment; OpenAlex failures may retain the checked-in cache. An `OPENALEX_API_KEY` Actions secret is optional. See `MAINTENANCE.md` for setup and scheduling caveats.
 `_quarto.yml` lists `"img/**"`, `"html/*.css"`, `"assets/vendor/d3.min.js"`, `"assets/vendor/topojson-client.min.js"`, `"assets/vendor/countries-50m.js"`, `"assets/collab-map.js"`, `"assets/talks-map.js"`, `"data/collaborations-data.js"`, `"data/collaborations.json"`, and `"_redirects"` under `project: resources:`. The 4 page-specific `<link>` tags (`landing_page_styles.css`, `projects.css`, `timeline.css`, `software.css`) include `?v=20261208` cache-busting query strings — bump `?v=YYYYMMDD` whenever editing any of those files.
 
 ### Workspace Sync Skill (`.agents/skills/sync-website/`)
