@@ -125,7 +125,7 @@
 
 .masthead-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
+  grid-template-columns: minmax(0, 1fr) 268px;
   gap: 2.75rem;
   align-items: center;
 }
@@ -140,8 +140,8 @@
 }
 
 .masthead-portrait {
-  width: 204px;
-  height: 204px;
+  width: 256px;
+  height: 256px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 16%;
@@ -1802,8 +1802,8 @@
   }
 
   .masthead-portrait {
-    width: 124px;
-    height: 124px;
+    width: 152px;
+    height: 152px;
   }
 }
 
