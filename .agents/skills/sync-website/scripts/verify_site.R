@@ -3,6 +3,7 @@
 
 suppressPackageStartupMessages({
   library(jsonlite)
+  library(xml2)
 })
 
 if (!file.exists("_quarto.yml")) {
@@ -25,10 +26,18 @@ req_files <- c(
   "_site/cv/cv.pdf",
   "_site/404.html",
   "_site/license/index.html",
+  "_site/html/editorial.css",
   "_site/html/landing_page_styles.css",
   "_site/html/projects.css",
   "_site/html/timeline.css",
-  "_site/html/software.css"
+  "_site/html/software.css",
+  "_site/assets/vendor/d3.min.js",
+  "_site/assets/vendor/topojson-client.min.js",
+  "_site/assets/vendor/countries-50m.js",
+  "_site/assets/collab-map.js",
+  "_site/assets/talks-map.js",
+  "_site/data/collaborations-data.js",
+  "_site/data/collaborations.json"
 )
 missing_req <- req_files[!file.exists(req_files) | file.info(req_files)$size <= 0]
 record_check(
@@ -41,10 +50,11 @@ record_check(
 qy <- paste(readLines("_quarto.yml", encoding = "UTF-8", warn = FALSE), collapse = "\n")
 has_search_false <- grepl("search:\\s*false", qy)
 has_html_css_res <- grepl('html/\\*\\.css', qy)
+has_prerender    <- grepl("scripts/sync-publications\\.ts", qy)
 record_check(
   "_quarto.yml invariants",
-  has_search_false && has_html_css_res,
-  sprintf("search:false=%s, html/*.css=%s", has_search_false, has_html_css_res)
+  has_search_false && has_html_css_res && has_prerender,
+  sprintf("search:false=%s, html/*.css=%s, pre-render=%s", has_search_false, has_html_css_res, has_prerender)
 )
 
 # 3. CSS cache-busting query strings present on all 4 custom-styled pages
@@ -87,11 +97,14 @@ record_check(
   if (length(escaped_hits) == 0) "Clean" else paste("Escaped tags in:", paste(escaped_hits, collapse = ", "))
 )
 
-# 5. Landing page & hero CSS rules
+# 5. Landing page masthead, CTAs, LOESS canvas & hero CSS rules
 if (file.exists("_site/index.html") && file.exists("_site/html/landing_page_styles.css")) {
   idx_txt <- paste(readLines("_site/index.html", encoding = "UTF-8", warn = FALSE), collapse = "\n")
   lps_txt <- paste(readLines("_site/html/landing_page_styles.css", encoding = "UTF-8", warn = FALSE), collapse = "\n")
-  ok_idx <- grepl("hero_cta", idx_txt, fixed = TRUE) &&
+  ok_idx <- grepl("hero-masthead", idx_txt, fixed = TRUE) &&
+            grepl("hero-canvas", idx_txt, fixed = TRUE) &&
+            grepl("random-btn", idx_txt, fixed = TRUE) &&
+            grepl("hero_cta", idx_txt, fixed = TRUE) &&
             grepl("hero_btn_primary", idx_txt, fixed = TRUE) &&
             grepl("projects/projects-page\\.html", idx_txt) &&
             grepl("Publications/publications-page\\.html", idx_txt) &&
@@ -99,9 +112,9 @@ if (file.exists("_site/index.html") && file.exists("_site/html/landing_page_styl
             grepl("mailto:lasai\\.barrenadataleb@kuleuven\\.be", idx_txt) &&
             grepl("\\.hero_cta", lps_txt) &&
             grepl("\\.hero_btn_primary", lps_txt)
-  record_check("Landing page CTA & mailto", ok_idx, if (ok_idx) "All hero CTAs & CSS OK" else "Missing CTA or CSS rule")
+  record_check("Landing page CTA & LOESS", ok_idx, if (ok_idx) "Editorial masthead, CTAs & LOESS OK" else "Missing CTA, LOESS, or CSS rule")
 } else {
-  record_check("Landing page CTA & mailto", FALSE, "Missing index.html or landing_page_styles.css")
+  record_check("Landing page CTA & LOESS", FALSE, "Missing index.html or landing_page_styles.css")
 }
 
 # 6. Projects page structure
@@ -133,7 +146,9 @@ if (file.exists("_site/speaking/speaking-page.html")) {
       !is.null(x$lat) && !is.null(lon_val) && is.numeric(x$lat) && is.numeric(lon_val)
     }, logical(1)))
   }
-  ok_spk <- valid_coords(confs_js) && valid_coords(unis_js) && grepl("tl-entry", spk_txt, fixed = TRUE)
+  ok_spk <- valid_coords(confs_js) && valid_coords(unis_js) &&
+            grepl("talks-map-canvas", spk_txt, fixed = TRUE) &&
+            grepl("tl-entry", spk_txt, fixed = TRUE)
   record_check(
     "Talks map & timeline",
     ok_spk,
@@ -141,40 +156,46 @@ if (file.exists("_site/speaking/speaking-page.html")) {
   )
 }
 
-# 8. Publications network & list consistency
-if (file.exists("_site/Publications/publications-page.html")) {
-  pub_lines <- readLines("_site/Publications/publications-page.html", encoding = "UTF-8", warn = FALSE)
-  pub_txt   <- paste(pub_lines, collapse = "\n")
-  nodes <- extract_js_json(pub_lines, "graphNodes")
-  links <- extract_js_json(pub_lines, "graphLinks")
-  pubs  <- extract_js_json(pub_lines, "allPublications")
+# 8. Publications collaboration map & editorial bibliography consistency
+if (file.exists("_site/Publications/publications-page.html") && file.exists("_site/data/collaborations.json")) {
+  pub_txt <- paste(readLines("_site/Publications/publications-page.html", encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  pub_doc <- read_html(pub_txt)
+  entries <- xml_find_all(pub_doc, '//article[contains(@class, "pub-entry")]')
+  collab  <- fromJSON("_site/data/collaborations.json", simplifyVector = FALSE)
+  partners <- collab$partners
 
-  no_legacy_panel <- !grepl("pub-panel", pub_txt, fixed = TRUE) &&
-                     !grepl("showPanel", pub_txt, fixed = TRUE) &&
-                     !grepl("pubsByAuthor", pub_txt, fixed = TRUE)
-  no_arxiv_glitch <- !grepl("arXiv preprint arXiv:, :", pub_txt, fixed = TRUE)
+  has_controls <- grepl("listing-researcher-publications-sort", pub_txt, fixed = TRUE) &&
+                  grepl("pub-export-bib", pub_txt, fixed = TRUE) &&
+                  grepl("collab-map-canvas", pub_txt, fixed = TRUE) &&
+                  grepl("collab-filter-select", pub_txt, fixed = TRUE) &&
+                  grepl("pub-cite-btn", pub_txt, fixed = TRUE)
 
-  consistent <- FALSE
+  map_ok <- FALSE
   all_authored <- FALSE
-  if (is.list(nodes) && is.list(links) && is.list(pubs) && length(pubs) > 0) {
-    co_nodes <- Filter(function(n) identical(n$group, "coauthor"), nodes)
-    consistent <- length(co_nodes) > 0 && all(vapply(co_nodes, function(n) {
-      cnt <- sum(vapply(pubs, function(p) n$id %in% unlist(p$coauthors), logical(1)))
-      identical(as.integer(cnt), as.integer(n$n_papers))
+  if (is.list(partners) && length(partners) > 0 && length(entries) > 0) {
+    origin_ok <- is.list(collab$origin) && identical(collab$origin$city, "Leuven") &&
+                 is.numeric(collab$origin$lat) && is.numeric(collab$origin$lon)
+    coords_ok <- all(vapply(partners, function(p) {
+      is.numeric(p$lat) && is.numeric(p$lon) && is.numeric(p$papers) && p$papers >= 1
     }, logical(1)))
-    all_authored <- all(vapply(pubs, function(p) {
-      grepl("barre[nñ]", as.character(p$authors), ignore.case = TRUE)
+    map_ok <- origin_ok && coords_ok && is.numeric(collab$total_countries) && collab$total_countries > 0
+    all_authored <- all(vapply(entries, function(e) {
+      grepl("barre[nñ]ada", xml_attr(e, "data-authors"), ignore.case = TRUE)
     }, logical(1)))
   }
-  ok_pub <- no_legacy_panel && no_arxiv_glitch && consistent && all_authored
+
+  ok_pub <- has_controls && map_ok && all_authored
   record_check(
-    "Publications network & list",
+    "Publications map & list",
     ok_pub,
-    sprintf("nodes=%d, pubs=%d, panelRemoved=%s, consistent=%s",
-            if (is.list(nodes)) length(nodes) else 0L,
-            if (is.list(pubs)) length(pubs) else 0L,
-            no_legacy_panel, consistent)
+    sprintf("hubs=%d, countries=%s, pubs=%d, controls=%s, map=%s",
+            if (is.list(partners)) length(partners) else 0L,
+            if (!is.null(collab$total_countries)) collab$total_countries else "NA",
+            length(entries),
+            has_controls, map_ok)
   )
+} else {
+  record_check("Publications map & list", FALSE, "Missing publications-page.html or collaborations.json")
 }
 
 # 9. Software page sections
@@ -200,8 +221,15 @@ if (file.exists("_site/cv/cv-page.html") && file.exists("_site/cv/cv.pdf") && fi
   ok_cv <- grepl('id="refs"', cv_txt, fixed = TRUE) &&
            grepl("cv-conf-title", cv_txt, fixed = TRUE) &&
            grepl("cv.pdf", cv_txt, fixed = TRUE) &&
+           grepl("Clinical Prediction Model Researcher", cv_txt, fixed = TRUE) &&
+           grepl("Scientific Memberships and Service", cv_txt, fixed = TRUE) &&
+           grepl("STRATOS", cv_txt, fixed = TRUE) &&
+           grepl("ISCB Early Career Biostatisticians Committee", cv_txt, fixed = TRUE) &&
+           grepl("FEPS Young Academics Network (YAN) Fellow", cv_txt, fixed = TRUE) &&
+           grepl("Associate Editor", cv_txt, fixed = TRUE) &&
+           grepl("Diagnostic and Prognostic Research", cv_txt, fixed = TRUE) &&
            pdf_sync_ok
-  record_check("CV HTML & PDF sync", ok_cv, if (ok_cv) sprintf("HTML refs, talks & %s OK", sync_note) else sync_note)
+  record_check("CV HTML & PDF sync", ok_cv, if (ok_cv) sprintf("HTML refs, talks, scientific service & %s OK", sync_note) else sync_note)
 } else {
   record_check("CV HTML & PDF sync", FALSE, "Missing _site/cv/cv-page.html or _site/cv/cv.pdf")
 }

@@ -3,13 +3,23 @@ draft: false
 
 project:
   type: website
-  
+
+  pre-render:
+    - scripts/sync-publications.ts
+
   resources:
     - "img/**"
     - "html/*.css"
+    - "assets/vendor/d3.min.js"
+    - "assets/vendor/topojson-client.min.js"
+    - "assets/vendor/countries-50m.js"
+    - "assets/collab-map.js"
+    - "assets/talks-map.js"
+    - "data/collaborations-data.js"
+    - "data/collaborations.json"
     - "_redirects"
 
-  preview: 
+  preview:
     port: 22222
     browser: true
     watch-inputs: true
@@ -23,16 +33,25 @@ website:
   description: "Medical Statistician | FWO Postdoctoral Fellow | Prediction models, Healthcare, Research"
   site-url: https://lasaibarrenada.github.io/
   image: img/website_thumbnail.png
-  
+
   repo-url: "https://github.com/LasaiBarrenada/LasaiBarrenada.github.io/"
   repo-branch: main
-  
+
+  page-navigation: false
+  back-to-top-navigation: false
   search: false
-  
+
   navbar:
-    pinned: true
+    pinned: false
+    background: white
+    foreground: dark
+    border: true
     logo: /img/lb_logo_opt1.svg
+    logo-alt: "Lasai Barreñada logo"
+    title: "Lasai Barreñada"
     left:
+      - text: Home
+        href: index.qmd
       - text: Projects
         href: projects/projects-page.qmd
       - text: Talks
@@ -52,40 +71,43 @@ website:
         aria-label: "ORCID"
         href: https://orcid.org/0000-0001-8020-0210
         target: _blank
-      - text: "{{< fa brands linkedin >}}"# Font Awesome (Built-in)
+      - text: "{{< fa brands linkedin >}}"
         aria-label: "LinkedIn"
         href: https://www.linkedin.com/in/lasaib/
         target: _blank
       - icon: envelope
         aria-label: email
         href: "mailto:lasai.barrenadataleb@kuleuven.be"
-  
+
   favicon: img/favicon.svg
-  
-  twitter-card: 
+
+  twitter-card:
     creator: "@BarrenadaLasai"
     image: "/img/website_thumbnail.png"
-    
-  open-graph: 
+
+  open-graph:
     image: "/img/website_thumbnail.png"
     locale: en_US
-    
-  google-analytics: 
+
+  google-analytics:
     tracking-id: G-3X228H9QKP
     storage: cookies
-  
-  page-footer: 
+
+  page-footer:
+    background: "#F5F8FA"
+    border: true
     left: |
-      <span class="faux-block">{{< fa brands creative-commons >}} 2026 Lasai Barreñada | Template by Marvin Schmitt </span>
+      <span class="faux-block">{{< fa brands creative-commons >}} 2026 Lasai Barreñada, PhD &middot; KU Leuven</span>
       <span class="faux-block"><a href="https://github.com/LasaiBarrenada/LasaiBarrenada.github.io/">{{< fa brands github >}} Source Code</a></span>
     center: |
       <span class="faux-block"><a href="/license/index.html">License</a></span>
     right: |
       <span class="faux-block">Last updated: {{< var last_updated >}}</span>
-      <span class="faux-block"> Built with <a href="https://quarto.org/">Quarto</a></span>
+      <span class="faux-block">Built with <a href="https://quarto.org/">Quarto</a></span>
+
 execute:
   freeze: true
-  
+
 filters:
   - html/newpagelink.lua
   - academicons
@@ -93,12 +115,13 @@ filters:
 format:
   html:
     include-in-header: html/seo.html
-    fontsize: 1.1em
-    theme: 
-      - flatly
+    theme:
+      - cosmo
       - html/styles.scss
+    css: html/editorial.css
     toc: false
-    anchor-sections: true
+    smooth-scroll: true
+    anchor-sections: false
     fig-cap-location: margin
     reference-location: margin
     footnotes-hover: true

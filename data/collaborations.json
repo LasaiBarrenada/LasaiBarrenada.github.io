@@ -1,0 +1,2180 @@
+{
+  "updated": "2026-12-08",
+  "from_year": 2022,
+  "origin": {
+    "name": "KU Leuven · Department of Development and Regeneration",
+    "short_name": "Leuven",
+    "city": "Leuven",
+    "country": "Belgium",
+    "country_code": "BE",
+    "lat": 50.8798,
+    "lon": 4.7005
+  },
+  "total_institutions": 80,
+  "total_countries": 14,
+  "total_continents": 3,
+  "continents": [
+    "Asia",
+    "Europe",
+    "North America"
+  ],
+  "available_topics": [
+    "Calibration & Validation",
+    "Clinical Utility & Decision Making",
+    "Ovarian Cancer & IOTA",
+    "Uncertainty & Machine Learning",
+    "Reproducibility & Code Sharing"
+  ],
+  "country_papers": {
+    "NL": 12,
+    "US": 4,
+    "GB": 8,
+    "SE": 4,
+    "IT": 4,
+    "BE": 2,
+    "PL": 2,
+    "CZ": 1,
+    "ES": 4,
+    "PT": 1,
+    "DE": 2,
+    "KR": 1,
+    "FR": 1,
+    "CH": 1
+  },
+  "country_papers_by_topic": {
+    "Calibration & Validation": {
+      "NL": 6,
+      "GB": 5,
+      "US": 1,
+      "FR": 1,
+      "PL": 1,
+      "SE": 3,
+      "IT": 1
+    },
+    "Reproducibility & Code Sharing": {
+      "NL": 3,
+      "US": 1,
+      "IT": 1,
+      "KR": 1,
+      "GB": 2
+    },
+    "Clinical Utility & Decision Making": {
+      "US": 2,
+      "NL": 2
+    },
+    "Ovarian Cancer & IOTA": {
+      "GB": 4,
+      "NL": 4,
+      "SE": 4,
+      "IT": 3,
+      "BE": 2,
+      "PL": 2,
+      "CZ": 1,
+      "ES": 1,
+      "PT": 1,
+      "DE": 1,
+      "CH": 1
+    },
+    "Uncertainty & Machine Learning": {
+      "NL": 4,
+      "GB": 2,
+      "US": 1,
+      "FR": 1,
+      "BE": 1,
+      "ES": 3,
+      "DE": 1
+    }
+  },
+  "partners": [
+    {
+      "id": "maastricht::NL",
+      "name": "Maastricht University",
+      "institutions": [
+        {
+          "name": "Maastricht University",
+          "papers": 8
+        },
+        {
+          "name": "Care and Public Health Research Institute",
+          "papers": 6
+        }
+      ],
+      "city": "Maastricht",
+      "country": "The Netherlands",
+      "country_code": "NL",
+      "lat": 50.8483,
+      "lon": 5.6889,
+      "papers": 8,
+      "by_topic": {
+        "Calibration & Validation": 6,
+        "Reproducibility & Code Sharing": 2,
+        "Clinical Utility & Decision Making": 1,
+        "Ovarian Cancer & IOTA": 3,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Reproducible workflow for validating a clinical prediction model in accordance with TRIPOD+AI",
+          "year": 2026,
+          "url": "https://doi.org/10.68365/jrephealth.2026.1",
+          "topics": [
+            "Calibration & Validation",
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "Cost-based variable selection for prediction models",
+          "year": 2026,
+          "url": "https://doi.org/10.48550/arxiv.2610.37353",
+          "topics": [
+            "Clinical Utility & Decision Making"
+          ]
+        },
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "A system for independent evaluation of clinical prediction models while preserving intellectual property and data privacy",
+          "year": 2026,
+          "url": "https://doi.org/10.21203/rs.3.rs-10767123/v1",
+          "topics": [
+            "Calibration & Validation",
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "Clustered flexible calibration plots for binary outcomes using random effects modeling",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/rsm.2025.10046",
+          "topics": [
+            "Calibration & Validation"
+          ]
+        },
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utrecht::NL",
+      "name": "University Medical Center Utrecht",
+      "institutions": [
+        {
+          "name": "University Medical Center Utrecht",
+          "papers": 7
+        },
+        {
+          "name": "Utrecht University",
+          "papers": 1
+        }
+      ],
+      "city": "Utrecht",
+      "country": "The Netherlands",
+      "country_code": "NL",
+      "lat": 52.0908,
+      "lon": 5.1222,
+      "papers": 7,
+      "by_topic": {
+        "Calibration & Validation": 3,
+        "Reproducibility & Code Sharing": 2,
+        "Clinical Utility & Decision Making": 2,
+        "Ovarian Cancer & IOTA": 1,
+        "Uncertainty & Machine Learning": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Reproducible workflow for validating a clinical prediction model in accordance with TRIPOD+AI",
+          "year": 2026,
+          "url": "https://doi.org/10.68365/jrephealth.2026.1",
+          "topics": [
+            "Calibration & Validation",
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "Cost-based variable selection for prediction models",
+          "year": 2026,
+          "url": "https://doi.org/10.48550/arxiv.2610.37353",
+          "topics": [
+            "Clinical Utility & Decision Making"
+          ]
+        },
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "Optimizing for the decision not the prediction: an exploration of Smooth Net Benefit as a training objective",
+          "year": 2026,
+          "url": "https://doi.org/10.48550/arxiv.2609.12752",
+          "topics": [
+            "Clinical Utility & Decision Making",
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Clustered flexible calibration plots for binary outcomes using random effects modeling",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/rsm.2025.10046",
+          "topics": [
+            "Calibration & Validation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lund::SE",
+      "name": "Lund University",
+      "institutions": [
+        {
+          "name": "Lund University",
+          "papers": 4
+        },
+        {
+          "name": "Skåne University Hospital",
+          "papers": 4
+        }
+      ],
+      "city": "Lund",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lat": 55.7058,
+      "lon": 13.1932,
+      "papers": 4,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 4,
+        "Calibration & Validation": 3
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "Head-to-head comparison of the RMI and ADNEX models to estimate the risk of ovarian malignancy: a systematic review and meta-analysis of external validation studies",
+          "year": 2025,
+          "url": "https://doi.org/10.1136/bmjopen-2025-104141",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "ADNEX risk prediction model for diagnosis of ovarian cancer: systematic review and meta-analysis of external validation studies",
+          "year": 2024,
+          "url": "https://doi.org/10.1136/bmjmed-2023-000817",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "birmingham::GB",
+      "name": "University of Birmingham",
+      "institutions": [
+        {
+          "name": "University of Birmingham",
+          "papers": 4
+        },
+        {
+          "name": "University Hospitals Birmingham NHS Foundation Trust",
+          "papers": 1
+        }
+      ],
+      "city": "Birmingham",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 52.4814,
+      "lon": -1.8998,
+      "papers": 4,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1,
+        "Reproducibility & Code Sharing": 2,
+        "Calibration & Validation": 2,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "A system for independent evaluation of clinical prediction models while preserving intellectual property and data privacy",
+          "year": 2026,
+          "url": "https://doi.org/10.21203/rs.3.rs-10767123/v1",
+          "topics": [
+            "Calibration & Validation",
+            "Reproducibility & Code Sharing"
+          ]
+        },
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leiden::NL",
+      "name": "Leiden University Medical Center",
+      "institutions": [
+        {
+          "name": "Leiden University Medical Center",
+          "papers": 4
+        }
+      ],
+      "city": "Leiden",
+      "country": "The Netherlands",
+      "country_code": "NL",
+      "lat": 52.1583,
+      "lon": 4.4931,
+      "papers": 4,
+      "by_topic": {
+        "Calibration & Validation": 2,
+        "Uncertainty & Machine Learning": 3,
+        "Ovarian Cancer & IOTA": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Artificial Intelligence Applied to Ultrasound Diagnosis of Pelvic Gynecological Tumors: A Systematic Review and Meta-Analysis",
+          "year": 2025,
+          "url": "https://doi.org/10.1159/000545850",
+          "topics": [
+            "Ovarian Cancer & IOTA",
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Understanding overfitting in random forest for probability estimation: a visualization and simulation study",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s41512-024-00177-1",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "ADNEX risk prediction model for diagnosis of ovarian cancer: systematic review and meta-analysis of external validation studies",
+          "year": 2024,
+          "url": "https://doi.org/10.1136/bmjmed-2023-000817",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new york::US",
+      "name": "Memorial Sloan Kettering Cancer Center",
+      "institutions": [
+        {
+          "name": "Memorial Sloan Kettering Cancer Center",
+          "papers": 3
+        }
+      ],
+      "city": "New York",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 40.7143,
+      "lon": -74.006,
+      "papers": 3,
+      "by_topic": {
+        "Clinical Utility & Decision Making": 2,
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "The problem of continuous endpoints for clinical decision making: a decision curve analysis approach",
+          "year": 2026,
+          "url": "https://doi.org/10.1186/s41512-026-00243-w",
+          "topics": [
+            "Clinical Utility & Decision Making"
+          ]
+        },
+        {
+          "title": "Cost-based variable selection for prediction models",
+          "year": 2026,
+          "url": "https://doi.org/10.48550/arxiv.2610.37353",
+          "topics": [
+            "Clinical Utility & Decision Making"
+          ]
+        },
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rome::IT",
+      "name": "Agostino Gemelli University Polyclinic",
+      "institutions": [
+        {
+          "name": "Agostino Gemelli University Polyclinic",
+          "papers": 3
+        },
+        {
+          "name": "Istituti di Ricovero e Cura a Carattere Scientifico",
+          "papers": 2
+        },
+        {
+          "name": "Saint Camillus International University of Health and Medical Sciences",
+          "papers": 2
+        },
+        {
+          "name": "Ospedale di Santo Spirito",
+          "papers": 1
+        }
+      ],
+      "city": "Rome",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 41.8919,
+      "lon": 12.5113,
+      "papers": 3,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 3,
+        "Calibration & Validation": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "Standardization of the sonographic measurement of the head to perineum distance: A pilot study comparing techniques with and without perineal compression",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ejogrb.2025.114520",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxford::GB",
+      "name": "University of Oxford",
+      "institutions": [
+        {
+          "name": "University of Oxford",
+          "papers": 3
+        }
+      ],
+      "city": "Oxford",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 51.7522,
+      "lon": -1.256,
+      "papers": 3,
+      "by_topic": {
+        "Calibration & Validation": 2,
+        "Ovarian Cancer & IOTA": 2,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Head-to-head comparison of the RMI and ADNEX models to estimate the risk of ovarian malignancy: a systematic review and meta-analysis of external validation studies",
+          "year": 2025,
+          "url": "https://doi.org/10.1136/bmjopen-2025-104141",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "Understanding overfitting in random forest for probability estimation: a visualization and simulation study",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s41512-024-00177-1",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "ADNEX risk prediction model for diagnosis of ovarian cancer: systematic review and meta-analysis of external validation studies",
+          "year": 2024,
+          "url": "https://doi.org/10.1136/bmjmed-2023-000817",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milan::IT",
+      "name": "Università Cattolica del Sacro Cuore",
+      "institutions": [
+        {
+          "name": "Università Cattolica del Sacro Cuore",
+          "papers": 2
+        },
+        {
+          "name": "University of Milano-Bicocca",
+          "papers": 1
+        },
+        {
+          "name": "European Institute of Oncology",
+          "papers": 1
+        },
+        {
+          "name": "Fondazione IRCCS Istituto Nazionale dei Tumori",
+          "papers": 1
+        }
+      ],
+      "city": "Milan",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.4643,
+      "lon": 9.1895,
+      "papers": 2,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 2,
+        "Calibration & Validation": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bilbao::ES",
+      "name": "Basque Center for Applied Mathematics",
+      "institutions": [
+        {
+          "name": "Basque Center for Applied Mathematics",
+          "papers": 2
+        }
+      ],
+      "city": "Bilbao",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 43.2627,
+      "lon": -2.9253,
+      "papers": 2,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Extending the learning using privileged information paradigm to logistic regression",
+          "year": 2024,
+          "url": "https://doi.org/10.1016/j.neucom.2024.128869",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Clinical severity prediction of COVID-19 admitted patients in Spain: SEMI and REDISSEC cohorts",
+          "year": 2023,
+          "url": "https://doi.org/10.1101/2023.02.08.23285589",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "galdakao::ES",
+      "name": "Hospital de Galdakao",
+      "institutions": [
+        {
+          "name": "Hospital de Galdakao",
+          "papers": 2
+        }
+      ],
+      "city": "Galdakao",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 43.2243,
+      "lon": -2.8181,
+      "papers": 2,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Extending the learning using privileged information paradigm to logistic regression",
+          "year": 2024,
+          "url": "https://doi.org/10.1016/j.neucom.2024.128869",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Clinical severity prediction of COVID-19 admitted patients in Spain: SEMI and REDISSEC cohorts",
+          "year": 2023,
+          "url": "https://doi.org/10.1101/2023.02.08.23285589",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitoria gasteiz::ES",
+      "name": "Osakidetza",
+      "institutions": [
+        {
+          "name": "Osakidetza",
+          "papers": 2
+        }
+      ],
+      "city": "Vitoria-Gasteiz",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 42.85,
+      "lon": -2.6727,
+      "papers": 2,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Extending the learning using privileged information paradigm to logistic regression",
+          "year": 2024,
+          "url": "https://doi.org/10.1016/j.neucom.2024.128869",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Clinical severity prediction of COVID-19 admitted patients in Spain: SEMI and REDISSEC cohorts",
+          "year": 2023,
+          "url": "https://doi.org/10.1101/2023.02.08.23285589",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leioa::ES",
+      "name": "University of the Basque Country",
+      "institutions": [
+        {
+          "name": "University of the Basque Country",
+          "papers": 2
+        }
+      ],
+      "city": "Leioa",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 43.3269,
+      "lon": -2.9888,
+      "papers": 2,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 2
+      },
+      "recent_papers": [
+        {
+          "title": "Extending the learning using privileged information paradigm to logistic regression",
+          "year": 2024,
+          "url": "https://doi.org/10.1016/j.neucom.2024.128869",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        },
+        {
+          "title": "Clinical severity prediction of COVID-19 admitted patients in Spain: SEMI and REDISSEC cohorts",
+          "year": 2023,
+          "url": "https://doi.org/10.1101/2023.02.08.23285589",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "london::GB",
+      "name": "Queen Charlotte's and Chelsea Hospital",
+      "institutions": [
+        {
+          "name": "Queen Charlotte's and Chelsea Hospital",
+          "papers": 1
+        },
+        {
+          "name": "Imperial College London",
+          "papers": 1
+        },
+        {
+          "name": "Imperial College Healthcare NHS Trust",
+          "papers": 1
+        }
+      ],
+      "city": "London",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 51.5169,
+      "lon": -0.2374,
+      "papers": 2,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 2,
+        "Calibration & Validation": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pamplona::ES",
+      "name": "Clinica Universidad de Navarra",
+      "institutions": [
+        {
+          "name": "Clinica Universidad de Navarra",
+          "papers": 1
+        },
+        {
+          "name": "Universidad de Navarra",
+          "papers": 1
+        }
+      ],
+      "city": "Pamplona",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 42.8169,
+      "lon": -1.6432,
+      "papers": 2,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "Clinical severity prediction of COVID-19 admitted patients in Spain: SEMI and REDISSEC cohorts",
+          "year": 2023,
+          "url": "https://doi.org/10.1101/2023.02.08.23285589",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bari::IT",
+      "name": "Azienda Universitaria Ospedaliera Consorziale - Policlinico Bari",
+      "institutions": [
+        {
+          "name": "Azienda Universitaria Ospedaliera Consorziale - Policlinico Bari",
+          "papers": 1
+        },
+        {
+          "name": "University of Bari Aldo Moro",
+          "papers": 1
+        }
+      ],
+      "city": "Bari",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 41.1207,
+      "lon": 16.8698,
+      "papers": 2,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 2
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        },
+        {
+          "title": "Standardization of the sonographic measurement of the head to perineum distance: A pilot study comparing techniques with and without perineal compression",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ejogrb.2025.114520",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genk::BE",
+      "name": "Ziekenhuis Oost-Limburg",
+      "institutions": [
+        {
+          "name": "Ziekenhuis Oost-Limburg",
+          "papers": 1
+        }
+      ],
+      "city": "Genk",
+      "country": "Belgium",
+      "country_code": "BE",
+      "lat": 50.965,
+      "lon": 5.5008,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trieste::IT",
+      "name": "IRCCS Materno Infantile Burlo Garofolo",
+      "institutions": [
+        {
+          "name": "IRCCS Materno Infantile Burlo Garofolo",
+          "papers": 1
+        }
+      ],
+      "city": "Trieste",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.6495,
+      "lon": 13.7768,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katowice::PL",
+      "name": "Medical University of Silesia",
+      "institutions": [
+        {
+          "name": "Medical University of Silesia",
+          "papers": 1
+        }
+      ],
+      "city": "Katowice",
+      "country": "Poland",
+      "country_code": "PL",
+      "lat": 50.2597,
+      "lon": 19.0217,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prague::CZ",
+      "name": "Charles University",
+      "institutions": [
+        {
+          "name": "Charles University",
+          "papers": 1
+        },
+        {
+          "name": "General University Hospital in Prague",
+          "papers": 1
+        }
+      ],
+      "city": "Prague",
+      "country": "Czechia",
+      "country_code": "CZ",
+      "lat": 50.088,
+      "lon": 14.4208,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stockholm::SE",
+      "name": "Karolinska Institutet",
+      "institutions": [
+        {
+          "name": "Karolinska Institutet",
+          "papers": 1
+        },
+        {
+          "name": "Stockholm South General Hospital",
+          "papers": 1
+        }
+      ],
+      "city": "Stockholm",
+      "country": "Sweden",
+      "country_code": "SE",
+      "lat": 59.3294,
+      "lon": 18.0687,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "florence::IT",
+      "name": "University of Florence",
+      "institutions": [
+        {
+          "name": "University of Florence",
+          "papers": 1
+        }
+      ],
+      "city": "Florence",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 43.7792,
+      "lon": 11.2463,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cagliari::IT",
+      "name": "University of Cagliari",
+      "institutions": [
+        {
+          "name": "University of Cagliari",
+          "papers": 1
+        }
+      ],
+      "city": "Cagliari",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 39.2305,
+      "lon": 9.1192,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lisbon::PT",
+      "name": "Hospital de Santa Maria",
+      "institutions": [
+        {
+          "name": "Hospital de Santa Maria",
+          "papers": 1
+        }
+      ],
+      "city": "Lisbon",
+      "country": "Portugal",
+      "country_code": "PT",
+      "lat": 38.7488,
+      "lon": -9.1607,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferrara::IT",
+      "name": "University of Ferrara",
+      "institutions": [
+        {
+          "name": "University of Ferrara",
+          "papers": 1
+        }
+      ],
+      "city": "Ferrara",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 44.838,
+      "lon": 11.6206,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heidelberg::DE",
+      "name": "University Hospital Heidelberg",
+      "institutions": [
+        {
+          "name": "University Hospital Heidelberg",
+          "papers": 1
+        }
+      ],
+      "city": "Heidelberg",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 49.4077,
+      "lon": 8.6908,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Update of the ADNEX risk model (ADNEX2) to diagnose ovarian cancer in surgically and conservatively managed patients with an adnexal mass: multicentre prospective cohort study",
+          "year": 2026,
+          "url": "https://doi.org/10.64898/2026.10.23.26365247",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boston::US",
+      "name": "Dana-Farber Cancer Institute",
+      "institutions": [
+        {
+          "name": "Dana-Farber Cancer Institute",
+          "papers": 1
+        }
+      ],
+      "city": "Boston",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 42.3584,
+      "lon": -71.0598,
+      "papers": 1,
+      "by_topic": {
+        "Reproducibility & Code Sharing": 1
+      },
+      "recent_papers": [
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rende::IT",
+      "name": "University of Calabria",
+      "institutions": [
+        {
+          "name": "University of Calabria",
+          "papers": 1
+        }
+      ],
+      "city": "Rende",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 39.3315,
+      "lon": 16.1804,
+      "papers": 1,
+      "by_topic": {
+        "Reproducibility & Code Sharing": 1
+      },
+      "recent_papers": [
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evanston::US",
+      "name": "Northwestern University",
+      "institutions": [
+        {
+          "name": "Northwestern University",
+          "papers": 1
+        }
+      ],
+      "city": "Evanston",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 42.0411,
+      "lon": -87.6901,
+      "papers": 1,
+      "by_topic": {
+        "Reproducibility & Code Sharing": 1
+      },
+      "recent_papers": [
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seoul::KR",
+      "name": "Seoul National University",
+      "institutions": [
+        {
+          "name": "Seoul National University",
+          "papers": 1
+        },
+        {
+          "name": "Seoul National University Hospital",
+          "papers": 1
+        }
+      ],
+      "city": "Seoul",
+      "country": "South Korea",
+      "country_code": "KR",
+      "lat": 37.566,
+      "lon": 126.9784,
+      "papers": 1,
+      "by_topic": {
+        "Reproducibility & Code Sharing": 1
+      },
+      "recent_papers": [
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cambridge::US",
+      "name": "Harvard University",
+      "institutions": [
+        {
+          "name": "Harvard University",
+          "papers": 1
+        },
+        {
+          "name": "Massachusetts Institute of Technology",
+          "papers": 1
+        }
+      ],
+      "city": "Cambridge",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 42.3751,
+      "lon": -71.1056,
+      "papers": 1,
+      "by_topic": {
+        "Reproducibility & Code Sharing": 1
+      },
+      "recent_papers": [
+        {
+          "title": "AI-assisted scoping review of code sharing in clinical prediction model research",
+          "year": 2026,
+          "url": "https://doi.org/10.1038/s41591-026-04691-1",
+          "topics": [
+            "Reproducibility & Code Sharing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arnhem::NL",
+      "name": "Coöperatie VGZ (Netherlands)",
+      "institutions": [
+        {
+          "name": "Coöperatie VGZ (Netherlands)",
+          "papers": 1
+        }
+      ],
+      "city": "Arnhem",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "lat": 51.984,
+      "lon": 5.9,
+      "papers": 1,
+      "by_topic": {
+        "Clinical Utility & Decision Making": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Optimizing for the decision not the prediction: an exploration of Smooth Net Benefit as a training objective",
+          "year": 2026,
+          "url": "https://doi.org/10.48550/arxiv.2609.12752",
+          "topics": [
+            "Clinical Utility & Decision Making",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seattle::US",
+      "name": "University of Washington",
+      "institutions": [
+        {
+          "name": "University of Washington",
+          "papers": 1
+        }
+      ],
+      "city": "Seattle",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 47.6062,
+      "lon": -122.3321,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "le chesnay rocquencourt::FR",
+      "name": "Institut national de recherche en sciences et technologies du numérique",
+      "institutions": [
+        {
+          "name": "Institut national de recherche en sciences et technologies du numérique",
+          "papers": 1
+        }
+      ],
+      "city": "Le Chesnay-Rocquencourt",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 48.8205,
+      "lon": 2.1311,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palaiseau::FR",
+      "name": "Centre Inria de Saclay",
+      "institutions": [
+        {
+          "name": "Centre Inria de Saclay",
+          "papers": 1
+        }
+      ],
+      "city": "Palaiseau",
+      "country": "France",
+      "country_code": "FR",
+      "lat": 48.7183,
+      "lon": 2.2498,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "san diego::US",
+      "name": "University of California San Diego",
+      "institutions": [
+        {
+          "name": "University of California San Diego",
+          "papers": 1
+        }
+      ],
+      "city": "San Diego",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 32.7157,
+      "lon": -117.1647,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stanford::US",
+      "name": "Stanford Medicine",
+      "institutions": [
+        {
+          "name": "Stanford Medicine",
+          "papers": 1
+        },
+        {
+          "name": "Stanford University",
+          "papers": 1
+        }
+      ],
+      "city": "Stanford",
+      "country": "United States",
+      "country_code": "US",
+      "lat": 37.4241,
+      "lon": -122.1661,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aberdeen::GB",
+      "name": "University of Aberdeen",
+      "institutions": [
+        {
+          "name": "University of Aberdeen",
+          "papers": 1
+        }
+      ],
+      "city": "Aberdeen",
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "lat": 57.1437,
+      "lon": -2.0981,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: overview and guidance",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.landig.2025.100916",
+          "topics": [
+            "Calibration & Validation",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "krakow::PL",
+      "name": "Jagiellonian University",
+      "institutions": [
+        {
+          "name": "Jagiellonian University",
+          "papers": 1
+        }
+      ],
+      "city": "Krakow",
+      "country": "Poland",
+      "country_code": "PL",
+      "lat": 50.0614,
+      "lon": 19.9366,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Head-to-head comparison of the RMI and ADNEX models to estimate the risk of ovarian malignancy: a systematic review and meta-analysis of external validation studies",
+          "year": 2025,
+          "url": "https://doi.org/10.1136/bmjopen-2025-104141",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "varese::IT",
+      "name": "Ospedale Filippo Del Ponte Varese",
+      "institutions": [
+        {
+          "name": "Ospedale Filippo Del Ponte Varese",
+          "papers": 1
+        }
+      ],
+      "city": "Varese",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.8157,
+      "lon": 8.8344,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brescia::IT",
+      "name": "Fondazione Poliambulanza Istituto Ospedaliero",
+      "institutions": [
+        {
+          "name": "Fondazione Poliambulanza Istituto Ospedaliero",
+          "papers": 1
+        },
+        {
+          "name": "University of Brescia",
+          "papers": 1
+        }
+      ],
+      "city": "Brescia",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.5356,
+      "lon": 10.2147,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pisa::IT",
+      "name": "Azienda Ospedaliera Universitaria Pisana",
+      "institutions": [
+        {
+          "name": "Azienda Ospedaliera Universitaria Pisana",
+          "papers": 1
+        }
+      ],
+      "city": "Pisa",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 43.7085,
+      "lon": 10.4036,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trento::IT",
+      "name": "Ospedale Santa Chiara",
+      "institutions": [
+        {
+          "name": "Ospedale Santa Chiara",
+          "papers": 1
+        }
+      ],
+      "city": "Trento",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 46.0679,
+      "lon": 11.1211,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pavia::IT",
+      "name": "Policlinico San Matteo Fondazione",
+      "institutions": [
+        {
+          "name": "Policlinico San Matteo Fondazione",
+          "papers": 1
+        }
+      ],
+      "city": "Pavia",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.1921,
+      "lon": 9.1592,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messina::IT",
+      "name": "Azienda Ospedaliera Universitaria Policlinico \"G. Martino\"",
+      "institutions": [
+        {
+          "name": "Azienda Ospedaliera Universitaria Policlinico \"G. Martino\"",
+          "papers": 1
+        }
+      ],
+      "city": "Messina",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 38.1939,
+      "lon": 15.5526,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "candiolo::IT",
+      "name": "Candiolo Cancer Institute",
+      "institutions": [
+        {
+          "name": "Candiolo Cancer Institute",
+          "papers": 1
+        }
+      ],
+      "city": "Candiolo",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 44.9586,
+      "lon": 7.5981,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foggia::IT",
+      "name": "Ospedali Riuniti di Foggia",
+      "institutions": [
+        {
+          "name": "Ospedali Riuniti di Foggia",
+          "papers": 1
+        }
+      ],
+      "city": "Foggia",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 41.4584,
+      "lon": 15.5519,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asti::IT",
+      "name": "Azienda Sanitaria Locale di Asti",
+      "institutions": [
+        {
+          "name": "Azienda Sanitaria Locale di Asti",
+          "papers": 1
+        }
+      ],
+      "city": "Asti",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 44.9166,
+      "lon": 8.1971,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pistoia::IT",
+      "name": "Azienda Usl Toscana Centro",
+      "institutions": [
+        {
+          "name": "Azienda Usl Toscana Centro",
+          "papers": 1
+        }
+      ],
+      "city": "Pistoia",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 43.9306,
+      "lon": 10.9237,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abano terme::IT",
+      "name": "Policlinico Abano Terme",
+      "institutions": [
+        {
+          "name": "Policlinico Abano Terme",
+          "papers": 1
+        }
+      ],
+      "city": "Abano Terme",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 45.3486,
+      "lon": 11.7866,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bolzano::IT",
+      "name": "Ospedale di Bolzano",
+      "institutions": [
+        {
+          "name": "Ospedale di Bolzano",
+          "papers": 1
+        }
+      ],
+      "city": "Bolzano",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 46.499,
+      "lon": 11.3098,
+      "papers": 1,
+      "by_topic": {
+        "Calibration & Validation": 1,
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "External validation of ultrasound-based models for differentiating between benign and malignant adnexal masses: a nationwide prospective multicenter study (IOTA phase 6)",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ajog.2025.07.017",
+          "topics": [
+            "Calibration & Validation",
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parma::IT",
+      "name": "University of Parma",
+      "institutions": [
+        {
+          "name": "University of Parma",
+          "papers": 1
+        }
+      ],
+      "city": "Parma",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 44.7994,
+      "lon": 10.3262,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Standardization of the sonographic measurement of the head to perineum distance: A pilot study comparing techniques with and without perineal compression",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ejogrb.2025.114520",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basel::CH",
+      "name": "University of Basel",
+      "institutions": [
+        {
+          "name": "University of Basel",
+          "papers": 1
+        },
+        {
+          "name": "University Hospital of Basel",
+          "papers": 1
+        }
+      ],
+      "city": "Basel",
+      "country": "Switzerland",
+      "country_code": "CH",
+      "lat": 47.5584,
+      "lon": 7.5733,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Standardization of the sonographic measurement of the head to perineum distance: A pilot study comparing techniques with and without perineal compression",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ejogrb.2025.114520",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "siena::IT",
+      "name": "University of Siena",
+      "institutions": [
+        {
+          "name": "University of Siena",
+          "papers": 1
+        }
+      ],
+      "city": "Siena",
+      "country": "Italy",
+      "country_code": "IT",
+      "lat": 43.3182,
+      "lon": 11.3306,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Standardization of the sonographic measurement of the head to perineum distance: A pilot study comparing techniques with and without perineal compression",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.ejogrb.2025.114520",
+          "topics": [
+            "Ovarian Cancer & IOTA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brussels::BE",
+      "name": "Université Libre de Bruxelles",
+      "institutions": [
+        {
+          "name": "Université Libre de Bruxelles",
+          "papers": 1
+        },
+        {
+          "name": "Erasmus Hospital",
+          "papers": 1
+        }
+      ],
+      "city": "Brussels",
+      "country": "Belgium",
+      "country_code": "BE",
+      "lat": 50.8505,
+      "lon": 4.3488,
+      "papers": 1,
+      "by_topic": {
+        "Ovarian Cancer & IOTA": 1,
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Artificial Intelligence Applied to Ultrasound Diagnosis of Pelvic Gynecological Tumors: A Systematic Review and Meta-Analysis",
+          "year": 2025,
+          "url": "https://doi.org/10.1159/000545850",
+          "topics": [
+            "Ovarian Cancer & IOTA",
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "munich::DE",
+      "name": "Ludwig-Maximilians-Universität München",
+      "institutions": [
+        {
+          "name": "Ludwig-Maximilians-Universität München",
+          "papers": 1
+        }
+      ],
+      "city": "Munich",
+      "country": "Germany",
+      "country_code": "DE",
+      "lat": 48.1374,
+      "lon": 11.5755,
+      "papers": 1,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Understanding overfitting in random forest for probability estimation: a visualization and simulation study",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s41512-024-00177-1",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "madrid::ES",
+      "name": "National Institute of Statistics",
+      "institutions": [
+        {
+          "name": "National Institute of Statistics",
+          "papers": 1
+        }
+      ],
+      "city": "Madrid",
+      "country": "Spain",
+      "country_code": "ES",
+      "lat": 40.4165,
+      "lon": -3.7026,
+      "papers": 1,
+      "by_topic": {
+        "Uncertainty & Machine Learning": 1
+      },
+      "recent_papers": [
+        {
+          "title": "Timeliness reduction on industrial turnover index based on machine learning algorithms",
+          "year": 2022,
+          "url": "https://doi.org/10.3233/sji-220086",
+          "topics": [
+            "Uncertainty & Machine Learning"
+          ]
+        }
+      ]
+    }
+  ]
+}

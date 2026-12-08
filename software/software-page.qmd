@@ -1,16 +1,28 @@
 ---
-title: Software & Code
+pagetitle: "Software & Code"
+page-layout: custom
 comments: false
 toc: false
+anchor-sections: false
+body-classes: page-editorial
 freeze: false
 ---
 
-A collection of open-source software and research repositories I have developed or contributed to,
-hosted on [GitHub](https://github.com/LasaiBarrenada),
-[GitLab (KU Leuven)](https://gitlab.kuleuven.be/u0158158), and
-[OSF](https://osf.io/user/pgkjv).
+```{=html}
+<link rel="stylesheet" href="../html/software.css?v=20261208">
 
----
+<header class="masthead masthead-compact">
+  <div class="masthead-inner">
+    <div class="masthead-kicker">Open-Source Packages &amp; Reproducible Code</div>
+    <h1>Software &amp; Code</h1>
+    <p class="masthead-lead">
+      Open-source software, packages, and research repositories I have developed or contributed to across <a href="https://github.com/LasaiBarrenada" target="_blank" rel="noopener">GitHub</a>, <a href="https://gitlab.kuleuven.be/u0158158" target="_blank" rel="noopener">GitLab (KU Leuven)</a>, and <a href="https://osf.io/user/pgkjv" target="_blank" rel="noopener">OSF</a>.
+    </p>
+  </div>
+</header>
+```
+
+::: {.editorial-section}
 
 ```{r}
 #| label: github-build-cache
@@ -30,6 +42,10 @@ fetch_gh_json <- function(url) {
         "User-Agent" = "LasaiBarrenada-Website",
         "Accept"     = "application/vnd.github.v3+json"
       )
+      gh_token <- Sys.getenv("GITHUB_TOKEN", Sys.getenv("GITHUB_PAT", ""))
+      if (nzchar(gh_token)) {
+        curl::handle_setheaders(h, "Authorization" = paste("Bearer", gh_token))
+      }
       res <- curl::curl_fetch_memory(url, handle = h)
       if (res$status_code != 200) return(NULL)
       fromJSON(rawToChar(res$content), simplifyVector = FALSE)
@@ -82,9 +98,7 @@ cat(sprintf(
 ```
 
 ```{=html}
-<link rel="stylesheet" href="../html/software.css?v=20261122">
-
-<h2 class="sw-section-heading" style="margin-top:1.5rem;">GitHub Repositories</h2>
+<h2 class="sw-section-heading" style="margin-top:0;">GitHub Repositories</h2>
 <div id="sw-container">
 <div id="sw-loading">
 <div class="sw-spinner"></div>
@@ -96,7 +110,6 @@ cat(sprintf(
 
 <script>
 (function () {
-  /* ── Configuration ──────────────────────────────────────────── */
   var USERNAME      = 'LasaiBarrenada';
   var EXCLUDE_REPOS = [
     'LasaiBarrenada.github.io', 'LasaiBarrenada', 'web_resources',
@@ -104,7 +117,6 @@ cat(sprintf(
     'BD_Colegios_Email', 'Disenos-de-registro', 'NTTS2021_Hackathon_UCM'
   ];
 
-  /* GitHub language colours (most common in academic work) */
   var LANG_COLORS = {
     'R':                '#198CE7',
     'Python':           '#3572A5',
@@ -122,7 +134,6 @@ cat(sprintf(
     'MATLAB':           '#e16737'
   };
 
-  /* ── Helpers ────────────────────────────────────────────────── */
   function timeAgo(dateStr) {
     var seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
     var intervals = [
@@ -145,15 +156,12 @@ cat(sprintf(
     return div.innerHTML;
   }
 
-  /* Repos the user contributes to but doesn't own (upstream owner/repo).
-     These are fetched individually and shown with a "Contributor" badge. */
   var CONTRIB_REPOS = [
     'BavoDC/CalibrationCurves',
     'thomas-sounack/TRIPOD-Code',
     'benvancalster/PerfMeasuresOverview',
   ];
 
-  /* ── Build a single card ────────────────────────────────────── */
   function buildCard(repo, isContrib) {
     var langHtml = '';
     if (repo.language) {
@@ -165,7 +173,7 @@ cat(sprintf(
     }
 
     var starsHtml = repo.stargazers_count > 0
-      ? '<span class="sw-stars">\u2B50 ' + repo.stargazers_count + '</span>'
+      ? '<span class="sw-stars">\u2605 ' + repo.stargazers_count + '</span>'
       : '';
 
     var badgeHtml = isContrib
@@ -187,7 +195,7 @@ cat(sprintf(
 
     return '<div class="sw-card">' +
       '<div class="sw-card-header">' +
-        '<a href="' + repo.html_url + '" target="_blank" class="sw-repo-name">' +
+        '<a href="' + repo.html_url + '" target="_blank" rel="noopener" class="sw-repo-name">' +
           escapeHtml(repo.full_name || repo.name) + '</a>' +
         starsHtml +
       '</div>' +
@@ -201,7 +209,6 @@ cat(sprintf(
     '</div>';
   }
 
-  /* ── Fetch helpers ──────────────────────────────────────────── */
   var API = 'https://api.github.com';
   var HEADERS = { 'Accept': 'application/vnd.github.v3+json' };
 
@@ -212,19 +219,16 @@ cat(sprintf(
     });
   }
 
-  /* ── Render helper & build-time cache fallback ──────────────── */
   var renderedFromCache = false;
 
   function renderRepos(ownedRaw, contribRaw) {
     document.getElementById('sw-loading').style.display = 'none';
     document.getElementById('sw-error').style.display = 'none';
 
-    /* Own repos: exclude forks, archived, and blacklisted */
     var owned = (ownedRaw || []).filter(function (r) {
       return !r.fork && !r.archived && EXCLUDE_REPOS.indexOf(r.name) === -1;
     });
 
-    /* Contributed repos: drop any that failed to fetch */
     var contrib = (contribRaw || []).filter(function (r) { return r !== null && !r.archived; });
 
     var all = owned.map(function (r) { return { repo: r, contrib: false }; })
@@ -248,7 +252,6 @@ cat(sprintf(
     renderedFromCache = true;
   }
 
-  /* ── Fetch owned repos + contributed repos, then render ─────── */
   Promise.all([
     fetchJSON(API + '/users/' + USERNAME + '/repos?type=owner&sort=pushed&per_page=100'),
     Promise.all(CONTRIB_REPOS.map(function (slug) {
@@ -267,15 +270,14 @@ cat(sprintf(
     var isRateLimit = err && err.message && err.message.indexOf('403') !== -1;
     el.innerHTML = isRateLimit
       ? '<p>GitHub API rate limit reached &mdash; please try again in a few minutes.</p>'
-        + '<p><a href="https://github.com/' + USERNAME + '" target="_blank">'
+        + '<p><a href="https://github.com/' + USERNAME + '" target="_blank" rel="noopener">'
         + 'View my repositories on GitHub \u2192</a></p>'
       : '<p>Could not load repositories from GitHub.</p>'
-        + '<p><a href="https://github.com/' + USERNAME + '" target="_blank">'
+        + '<p><a href="https://github.com/' + USERNAME + '" target="_blank" rel="noopener">'
         + 'View my repositories on GitHub \u2192</a></p>';
   });
 })();
 </script>
-
 ```
 
 ```{r}
@@ -342,7 +344,6 @@ gl_all_raw <- c(
   if (is.list(gl_contrib)) gl_contrib else list()
 )
 
-# Deduplicate by project id
 gl_by_id <- list()
 for (p in gl_all_raw) {
   if (is.null(p) || is.null(p$id)) next
@@ -352,7 +353,6 @@ for (p in gl_all_raw) {
   }
 }
 
-# Filter out archived and excluded profile repos
 gl_projects <- Filter(function(p) {
   !isTRUE(p$archived) && !(p$name %in% gitlab_exclude)
 }, unname(gl_by_id))
@@ -368,7 +368,7 @@ if (length(gl_projects) > 0) {
     name <- esc_gl(if (!is.null(p$path_with_namespace)) p$path_with_namespace else p$name)
 
     stars <- if (!is.null(p$star_count) && p$star_count > 0) {
-      sprintf('<span class="sw-stars">&#11088; %d</span>', as.integer(p$star_count))
+      sprintf('<span class="sw-stars">&#9733; %d</span>', as.integer(p$star_count))
     } else ""
 
     desc <- if (!is.null(p$description) && nzchar(trimws(p$description))) {
@@ -400,7 +400,7 @@ if (length(gl_projects) > 0) {
     cat(sprintf(
 '<div class="sw-card sw-card-gitlab">
 <div class="sw-card-header">
-<a href="%s" target="_blank" class="sw-repo-name">%s</a>%s
+<a href="%s" target="_blank" rel="noopener" class="sw-repo-name">%s</a>%s
 </div>
 <span class="sw-gitlab-badge">GitLab</span>
 <p class="sw-card-desc">%s</p>
@@ -413,11 +413,10 @@ if (length(gl_projects) > 0) {
     ))
   }
 } else {
-  cat('<div id="gitlab-error" style="text-align:center;padding:2rem 1rem;color:#666;',
-      'background:#f8f9fa;border-radius:8px;border:1px solid #dee2e6;grid-column:1 / -1;">',
+  cat('<div id="gitlab-error" style="text-align:center;padding:2rem 1rem;color:var(--ink-muted);',
+      'background:var(--paper);border-radius:0.85rem;border:1px solid var(--rule);grid-column:1 / -1;">',
       '<p>Could not load projects from KU Leuven GitLab.</p>',
-      '<p><a href="https://gitlab.kuleuven.be/u0158158" target="_blank" ',
-      'style="color:#007BFF;">View my projects on GitLab &#8594;</a></p></div>\n',
+      '<p><a href="https://gitlab.kuleuven.be/u0158158" target="_blank" rel="noopener">View my projects on GitLab &#8594;</a></p></div>\n',
       sep = "")
 }
 
@@ -428,16 +427,24 @@ cat('</div>\n')
 #| label: osf-projects
 #| echo: false
 #| results: asis
+#| message: false
+#| warning: false
 
 cat('<h2 class="sw-section-heading">OSF Projects</h2>\n')
 cat('<div class="sw-grid" id="osf-grid">\n')
 
 library(jsonlite)
-library(openxlsx)
 
-# Read projects spreadsheet for paper links (matched via OSF_ID column)
+read_xlsx_compat <- function(path) {
+  if (requireNamespace("openxlsx", quietly = TRUE)) {
+    openxlsx::read.xlsx(path)
+  } else {
+    as.data.frame(readxl::read_excel(path))
+  }
+}
+
 proj_df <- tryCatch(
-  read.xlsx("../projects/projects.xlsx"),
+  read_xlsx_compat("../projects/projects.xlsx"),
   error = function(e) NULL
 )
 
@@ -449,17 +456,14 @@ esc <- function(x) {
   x
 }
 
-
 format_date <- function(date_str) {
   d <- as.POSIXct(date_str, format = "%Y-%m-%dT%H:%M:%OS", tz = "UTC")
   format(d, "%b %Y")
 }
 
-# Extra papers for OSF projects NOT in projects.xlsx.
-# Add entries as: "osf_node_id" = list(list(title = "...", url = "..."), ...)
 osf_extra_papers <- list(
   "pyv38" = list(list(title = "Artificial Intelligence Applied to Ultrasound Diagnosis of Pelvic Gynecological Tumors: A Systematic Review and Meta-Analysis", url = "https://doi.org/10.1159/000545850")),
-    "jtsvd" = list(list(title = "Head-to-head comparison of the RMI and ADNEX models to estimate the risk of ovarian malignancy: a systematic review and meta-analysis of external validation studies", url = "https://doi.org/10.1136/bmjopen-2025-104141"))
+  "jtsvd" = list(list(title = "Head-to-head comparison of the RMI and ADNEX models to estimate the risk of ovarian malignancy: a systematic review and meta-analysis of external validation studies", url = "https://doi.org/10.1136/bmjopen-2025-104141"))
 )
 
 cat_labels <- c(
@@ -494,13 +498,11 @@ osf_raw <- tryCatch(
 if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
   nodes <- osf_raw$data
 
-  # Keep only top-level public projects (root id == node id)
   nodes <- Filter(function(n) {
     root_id <- n$relationships$root$data$id
     !is.null(root_id) && root_id == n$id && isTRUE(n$attributes$public)
   }, nodes)
 
-  # Sort by date_created descending, but display date_modified on the card
   created_dates <- vapply(nodes, function(n) n$attributes$date_created, "")
   nodes <- nodes[order(created_dates, decreasing = TRUE)]
 
@@ -530,7 +532,6 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
       tags_html <- sprintf('<div class="sw-topics">%s</div>', paste(spans, collapse = ""))
     }
 
-    # Look up related paper(s): first from projects.xlsx, then extras
     all_paper_links <- character(0)
 
     if (!is.null(proj_df) && "OSF_ID" %in% names(proj_df)) {
@@ -539,8 +540,8 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
         all_paper_links <- c(all_paper_links, vapply(seq_len(nrow(matches)), function(i) {
           row <- matches[i, ]
           if (!is.na(row$Link_1) && !is.na(row$Title)) {
-            sprintf('<a href="%s" target="_blank" class="sw-paper-link" title="%s">&#128196; %s</a>',
-                    esc(row$Link_1), esc(row$Title), esc(row$Title))
+            sprintf('<a href="%s" target="_blank" rel="noopener" class="sw-paper-link" title="%s">&#128196; %s</a>',
+                    esc(as.character(row$Link_1)), esc(as.character(row$Title)), esc(as.character(row$Title)))
           } else ""
         }, ""))
       }
@@ -549,7 +550,7 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
     if (n$id %in% names(osf_extra_papers)) {
       for (p in osf_extra_papers[[n$id]]) {
         all_paper_links <- c(all_paper_links,
-          sprintf('<a href="%s" target="_blank" class="sw-paper-link" title="%s">&#128196; %s</a>',
+          sprintf('<a href="%s" target="_blank" rel="noopener" class="sw-paper-link" title="%s">&#128196; %s</a>',
                   esc(p$url), esc(p$title), esc(p$title)))
       }
     }
@@ -559,7 +560,6 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
       sprintf('<div class="sw-papers">%s</div>', paste(all_paper_links, collapse = "\n"))
     } else ""
 
-    # Fetch and render child components
     children <- fetch_children(n$id)
     children_html <- ""
     if (length(children) > 0) {
@@ -570,7 +570,7 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
         icon     <- if (ch_cat %in% names(cat_icons)) cat_icons[ch_cat] else "&#128194;"
         lbl      <- if (ch_cat %in% names(cat_labels)) cat_labels[ch_cat] else ch_cat
         sprintf(
-          '<a href="%s" target="_blank" class="sw-child-link">%s %s <span class="sw-child-cat">%s</span></a>',
+          '<a href="%s" target="_blank" rel="noopener" class="sw-child-link">%s %s <span class="sw-child-cat">%s</span></a>',
           ch_url, icon, ch_title, esc(lbl)
         )
       }, "")
@@ -583,9 +583,9 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
     cat(sprintf(
 '<div class="sw-card sw-card-osf">
 <div class="sw-card-header">
-<a href="%s" target="_blank" class="sw-repo-name">%s</a>
+<a href="%s" target="_blank" rel="noopener" class="sw-repo-name">%s</a>
 </div>
-<span class="sw-osf-badge">OSF</span>%s
+<div><span class="sw-osf-badge">OSF</span>%s</div>
 <p class="sw-card-desc">%s</p>
 %s
 %s
@@ -599,13 +599,14 @@ if (!is.null(osf_raw) && length(osf_raw$data) > 0) {
     ))
   }
 } else {
-  cat('<div id="osf-error" style="text-align:center;padding:2rem 1rem;color:#666;',
-      'background:#f8f9fa;border-radius:8px;border:1px solid #dee2e6;">',
+  cat('<div id="osf-error" style="text-align:center;padding:2rem 1rem;color:var(--ink-muted);',
+      'background:var(--paper);border-radius:0.85rem;border:1px solid var(--rule);grid-column:1 / -1;">',
       '<p>Could not load projects from OSF.</p>',
-      '<p><a href="https://osf.io/user/pgkjv" target="_blank" ',
-      'style="color:#007BFF;">View my projects on OSF &#8594;</a></p></div>\n',
+      '<p><a href="https://osf.io/user/pgkjv" target="_blank" rel="noopener">View my projects on OSF &#8594;</a></p></div>\n',
       sep = "")
 }
 
 cat('</div>\n')
 ```
+
+:::

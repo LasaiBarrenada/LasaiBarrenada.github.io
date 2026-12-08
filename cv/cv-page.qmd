@@ -1,7 +1,10 @@
 ---
-title: Curriculum Vitae
+pagetitle: "Curriculum Vitae"
+page-layout: custom
 comments: false
-toc: true
+toc: false
+anchor-sections: false
+body-classes: page-editorial
 engine: knitr
 execute:
   freeze: false
@@ -13,224 +16,124 @@ csl: nature.csl
 ---
 
 ```{=html}
-<style>
-/* Download button */
-.cv-download-row {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-/* CV entry: title left, date right */
-.cv-entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.15rem;
-}
-.cv-entry-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.cv-entry-date {
-  white-space: nowrap;
-  color: #007BFF;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.cv-entry-detail {
-  color: #555;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  padding-left: 0.1rem;
-}
-
-/* Section styling */
-.cv-section h2 {
-  border-bottom: 2px solid #007BFF;
-  padding-bottom: 0.3rem;
-  margin-top: 2rem;
-}
-
-/* Skill tags */
-.cv-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-.cv-tag {
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  border-radius: 15px;
-  background: #f0f7ff;
-  color: #007BFF;
-  border: 1px solid #cce0ff;
-}
-
-/* List styling for memberships/languages */
-.cv-list {
-  list-style: none;
-  padding-left: 0;
-}
-.cv-list li {
-  padding: 0.2rem 0;
-  font-size: 0.93rem;
-}
-.cv-list li::before {
-  content: '–';
-  color: #007BFF;
-  font-weight: 700;
-  margin-right: 0.5rem;
-}
-
-/* Conference entries */
-.cv-conf {
-  margin-bottom: 0.6rem;
-}
-.cv-conf-title {
-  font-weight: 600;
-  font-size: 0.93rem;
-}
-.cv-conf-venue {
-  font-size: 0.85rem;
-  color: #777;
-  margin-bottom: 0.85rem;
-}
-
-/* Peer review section */
-.cv-prose {
-  font-size: 0.93rem;
-  line-height: 1.6;
-}
-
-/* Publications */
-#refs {
-  font-size: 0.9rem;
-}
-</style>
+<header class="masthead masthead-compact">
+  <div class="masthead-inner">
+    <div class="masthead-kicker">Curriculum Vitae &middot; Leuven, Belgium</div>
+    <h1>Lasai Barreñada, PhD</h1>
+    <p class="masthead-tagline">Clinical Prediction Model Researcher</p>
+    <p class="masthead-lead">
+      FWO Postdoctoral Fellow at KU Leuven (Department of Development and Regeneration &middot; IOTA group), working on honest clinical prediction model development, calibration, clinical utility, and ovarian cancer diagnostics.
+    </p>
+    <div class="masthead-meta-row">
+      <div class="masthead-actions">
+        <a class="btn-editorial-primary" href="cv.pdf" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>&ensp;Download PDF
+        </a>
+        <a class="btn-editorial-secondary" href="../Publications/publications-page.html">Interactive Publications</a>
+      </div>
+      <div class="masthead-stats">
+        {{< var pub_count >}} papers &middot; {{< var career_citations >}} citations &middot; h-index {{< var h_index >}}
+      </div>
+    </div>
+  </div>
+</header>
 ```
 
+::: {.cv-wrap}
+::: {.cv-layout}
+::: {.cv-main .cv-section}
+
+## Professional Experience {#experience}
+
 ```{=html}
-<div class="cv-download-row">
-  <a class="btn btn-primary btn-lg" href="cv.pdf" target="_blank">
-    <i class="fa-solid fa-file-arrow-down"></i>&ensp;Download PDF
-  </a>
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">10/2026 &ndash; 10/2029</div>
+    <div>
+      <h3 class="cv-role">FWO Postdoctoral Fellowship</h3>
+      <p class="cv-org">KU Leuven</p>
+      <p class="cv-detail">Honest clinical prediction model development and evaluation &middot; Leuven</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">10/2022 &ndash; 10/2026</div>
+    <div>
+      <h3 class="cv-role">PhD Researcher in Clinical Prediction Models</h3>
+      <p class="cv-org">KU Leuven</p>
+      <p class="cv-detail">Department of Development and Regeneration &middot; Leuven</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">02/2025 &ndash; 06/2025</div>
+    <div>
+      <h3 class="cv-role">Visiting PhD Researcher</h3>
+      <p class="cv-org">Memorial Sloan Kettering Cancer Center</p>
+      <p class="cv-detail">New York</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">10/2024 &ndash; 02/2025</div>
+    <div>
+      <h3 class="cv-role">Visiting PhD Researcher</h3>
+      <p class="cv-org">Julius Center &ndash; UMC Utrecht</p>
+      <p class="cv-detail">Utrecht</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">12/2021 &ndash; 09/2022</div>
+    <div>
+      <h3 class="cv-role">Research Technician in Machine Learning</h3>
+      <p class="cv-org">Basque Center for Applied Mathematics (BCAM)</p>
+      <p class="cv-detail">Bilbao</p>
+    </div>
+  </div>
+
+  <div class="cv-row">
+    <div class="cv-period">10/2020 &ndash; 09/2021</div>
+    <div>
+      <h3 class="cv-role">Postgraduate Internship</h3>
+      <p class="cv-org">Spanish National Statistical Office (INE Spain)</p>
+      <p class="cv-detail">Madrid</p>
+    </div>
+  </div>
 </div>
 ```
 
-::: {.cv-section}
+## Education {#education}
 
-## Professional Experience
+```{=html}
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">10/2022 &ndash; 10/2026</div>
+    <div>
+      <h3 class="cv-role">PhD in Biomedical Sciences</h3>
+      <p class="cv-org">KU Leuven</p>
+    </div>
+  </div>
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-FWO Postdoctoral Fellowship (KU Leuven)
-:::
-::: {.cv-entry-date}
-10/2026 – 10/2029
-:::
-::::
-::: {.cv-entry-detail}
-Honest clinical prediction model development and evaluation, Leuven
-:::
+  <div class="cv-row">
+    <div class="cv-period">2019 &ndash; 2021</div>
+    <div>
+      <h3 class="cv-role">European Master in Official Statistics (EMOS)</h3>
+      <p class="cv-org">Complutense University of Madrid (UCM)</p>
+    </div>
+  </div>
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-KU Leuven
-:::
-::: {.cv-entry-date}
-10/2022 – 10/2026
-:::
-::::
-::: {.cv-entry-detail}
-PhD Researcher in clinical prediction models, Leuven
-:::
+  <div class="cv-row">
+    <div class="cv-period">2015 &ndash; 2019</div>
+    <div>
+      <h3 class="cv-role">B.A. Marketing</h3>
+      <p class="cv-org">University of Granada</p>
+    </div>
+  </div>
+</div>
+```
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Memorial Sloan Kettering Cancer Center
-:::
-::: {.cv-entry-date}
-02/2025 – 06/2025
-:::
-::::
-::: {.cv-entry-detail}
-Visiting PhD Researcher, New York
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Julius Center – UMC Utrecht
-:::
-::: {.cv-entry-date}
-10/2024 – 02/2025
-:::
-::::
-::: {.cv-entry-detail}
-Visiting PhD Researcher, Utrecht
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Basque Center for Applied Mathematics (BCAM)
-:::
-::: {.cv-entry-date}
-12/2021 – 09/2022
-:::
-::::
-::: {.cv-entry-detail}
-Research Technician in Machine Learning, Bilbao
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Spanish National Statistical Office (INE Spain)
-:::
-::: {.cv-entry-date}
-10/2020 – 09/2021
-:::
-::::
-::: {.cv-entry-detail}
-Postgraduate Internship, Madrid
-:::
-
-## Education
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-KU Leuven — PhD in Biomedical Sciences
-:::
-::: {.cv-entry-date}
-10/2022 – 10/2026 
-:::
-::::
-::: {.cv-entry-detail}
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Complutense University of Madrid (UCM) — European Master in Official Statistics (EMOS)
-:::
-::: {.cv-entry-date}
-2019 – 2021
-:::
-::::
-::: {.cv-entry-detail}
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-University of Granada — B.A. Marketing
-:::
-::: {.cv-entry-date}
-2015 – 2019
-:::
-::::
-::: {.cv-entry-detail}
-:::
-
-## Publications
+## Publications {#publications}
 
 ::: {#refs}
 :::
@@ -248,17 +151,24 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 ```
 
-## Peer Review
+## Peer Review {#peer-review}
 
 ::: {.cv-prose}
 Conducted more than 30 peer reviews for **Statistics in Medicine**, **Ultrasound in Obstetrics and Gynecology**, **International Journal of Gynecological Cancer**, **Heliyon**, **npj Precision Oncology**, **Nature Communications Medicine**, and **Diagnostic and Prognostic Research**.
 :::
 
-## Conference Presentations
+## Conference Presentations {#conferences}
 
 ```{r cv-conferences, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
-library(openxlsx)
 library(dplyr)
+
+read_xlsx_compat <- function(path) {
+  if (requireNamespace("openxlsx", quietly = TRUE)) {
+    openxlsx::read.xlsx(path)
+  } else {
+    as.data.frame(readxl::read_excel(path))
+  }
+}
 
 conf_path <- if (file.exists("../speaking/conferences.xlsx")) {
   "../speaking/conferences.xlsx"
@@ -266,9 +176,10 @@ conf_path <- if (file.exists("../speaking/conferences.xlsx")) {
   "speaking/conferences.xlsx"
 }
 
-confs <- read.xlsx(conf_path) |>
-  arrange(-Year, -Month)
+confs <- read_xlsx_compat(conf_path) |>
+  arrange(-as.integer(Year), -as.integer(Month))
 
+cat('<div class="cv-timeline">\n')
 for (i in seq_len(nrow(confs))) {
   r <- confs[i, ]
   if (is.na(r$Title)) next
@@ -282,46 +193,45 @@ for (i in seq_len(nrow(confs))) {
   date_str <- if (!is.na(r$Month)) {
     sprintf("%02d/%d", as.integer(r$Month), as.integer(r$Year))
   } else {
-    as.character(r$Year)
+    as.character(as.integer(r$Year))
   }
   cat(sprintf(
-'<div class="cv-entry">
-<div class="cv-conf-title">%s (%s)</div>
-<div class="cv-entry-date">%s</div>
+'<div class="cv-row">
+<div class="cv-period">%s</div>
+<div>
+<div class="cv-conf-title">%s<span class="cv-conf-badge">%s</span></div>
+<div class="cv-conf-venue">%s &middot; %s</div>
 </div>
-<div class="cv-conf-venue">%s &middot; %s</div>\n\n',
-    r$Title, type_str, date_str, r$Code_Name, r$Location
+</div>\n',
+    date_str, r$Title, type_str, r$Code_Name, r$Location
   ))
 }
+cat('</div>\n')
 ```
 
-## Awards & Prizes
+## Awards & Prizes {#awards}
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Young Investigator Award in Gynaecology
-:::
-::: {.cv-entry-date}
-2023
-:::
-::::
-::: {.cv-entry-detail}
-Issued by ISUOG
-:::
+```{=html}
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">2023</div>
+    <div>
+      <h3 class="cv-role">Young Investigator Award in Gynaecology</h3>
+      <p class="cv-org">Issued by ISUOG</p>
+    </div>
+  </div>
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-Young Statisticians Prize (YSP) — 2nd place
-:::
-::: {.cv-entry-date}
-2022
-:::
-::::
-::: {.cv-entry-detail}
-Issued by IAOS
-:::
+  <div class="cv-row">
+    <div class="cv-period">2022</div>
+    <div>
+      <h3 class="cv-role">Young Statisticians Prize (YSP) &mdash; 2nd place</h3>
+      <p class="cv-org">Issued by IAOS</p>
+    </div>
+  </div>
+</div>
+```
 
-## Skills
+## Skills {#skills}
 
 ```{=html}
 <div class="cv-tags">
@@ -336,61 +246,91 @@ Issued by IAOS
 </div>
 ```
 
-## Fellowships
+## Grants {#grants}
 
-- [**STRATOS**](https://www.stratos-initiative.org/) early career adjunct member
-- [**ISCB early career biostatistician**](https://iscb.international/early-career-biostatisticians/) committee Chair
-- **FEPS Young Academics Network** (10th cycle)
+```{=html}
+<div class="cv-timeline">
+  <div class="cv-row">
+    <div class="cv-period">2026 &ndash; 2029</div>
+    <div>
+      <h3 class="cv-role">FWO Postdoctoral Fellowship</h3>
+    </div>
+  </div>
 
-## Grants
+  <div class="cv-row">
+    <div class="cv-period">2023 &ndash; 2026</div>
+    <div>
+      <h3 class="cv-role">FWO Travel Grants (&times;4)</h3>
+      <p class="cv-detail">2023, 2024, 2025, 2026</p>
+    </div>
+  </div>
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-FWO Postdoctoral Fellowship
+  <div class="cv-row">
+    <div class="cv-period">2025 &ndash; 2026</div>
+    <div>
+      <h3 class="cv-role">FWO Long Stay Abroad Grant (5 months)</h3>
+    </div>
+  </div>
+</div>
+```
+
+## Professional Memberships {#memberships}
+
+```{=html}
+<ul class="cv-bullet-list">
+  <li>International Society of Ultrasound in Obstetrics and Gynecology (ISUOG)</li>
+  <li>International Ovarian Tumour Analysis group (IOTA)</li>
+  <li>International Biometric Society (IBS)</li>
+  <li>International Society For Clinical Biostatistics (ISCB)</li>
+</ul>
+```
+
+## Scientific Memberships and Service {#service}
+
+```{=html}
+<ul class="cv-bullet-list">
+  <li><a href="https://www.stratos-initiative.org/" target="_blank" rel="noopener">STRATOS</a> Early Career Adjunct Member</li>
+  <li>Chair, <a href="https://iscb.international/early-career-biostatisticians/" target="_blank" rel="noopener">ISCB Early Career Biostatisticians Committee</a></li>
+  <li>FEPS Young Academics Network (YAN) Fellow (10th cycle)</li>
+  <li>Associate Editor, <em>Diagnostic and Prognostic Research</em> (2026&ndash;2028)</li>
+</ul>
+```
+
+## Languages {#languages}
+
+```{=html}
+<ul class="cv-bullet-list">
+  <li><strong>Spanish</strong>: Native</li>
+  <li><strong>Basque</strong>: Native</li>
+  <li><strong>English</strong>: Full Working Proficiency</li>
+  <li><strong>French</strong>: Full Working Proficiency</li>
+</ul>
+```
+
+```{r cv-updated-stamp, echo=FALSE, results='asis'}
+cat(sprintf('<div class="cv-updated-note">Last updated: %s</div>\n', Sys.Date()))
+```
+
 :::
-::: {.cv-entry-date}
-2026 – 2029
-:::
-::::
-::: {.cv-entry-detail}
-:::
 
-:::: {.cv-entry}
-::: {.cv-entry-title}
-FWO Travel Grants (×4)
-:::
-::: {.cv-entry-date}
-2023, 2024, 2025, 2026
-:::
-::::
-::: {.cv-entry-detail}
-:::
-
-:::: {.cv-entry}
-::: {.cv-entry-title}
-FWO Long Stay Abroad Grant (5 months)
-:::
-::: {.cv-entry-date}
-2025 – 2026
-:::
-::::
-::: {.cv-entry-detail}
-:::
-
-## Professional Memberships
-
-- International Society of Ultrasound in Obstetrics and Gynecology (ISUOG)
-- International Ovarian Tumour Analysis group (IOTA)
-- International Biometric Society (IBS)
-- International Society For Clinical Biostatistics (ISCB)
-
-## Languages
-
-- **Spanish**: Native
-- **Basque**: Native
-- **English**: Full Working Proficiency
-- **French**: Full Working Proficiency
+```{=html}
+<aside class="cv-toc-sidebar" aria-label="On this page">
+  <div class="cv-toc-title">On this page</div>
+  <ul class="cv-toc-list">
+    <li><a href="#experience">Professional Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#peer-review">Peer Review</a></li>
+    <li><a href="#conferences">Conference Presentations</a></li>
+    <li><a href="#awards">Awards &amp; Prizes</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#grants">Grants</a></li>
+    <li><a href="#memberships">Memberships</a></li>
+    <li><a href="#service">Scientific Service</a></li>
+    <li><a href="#languages">Languages</a></li>
+  </ul>
+</aside>
+```
 
 :::
-
-Last updated: `r Sys.Date()`
+:::

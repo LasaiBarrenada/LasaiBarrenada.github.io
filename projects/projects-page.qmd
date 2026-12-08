@@ -1,23 +1,40 @@
 ---
-title: Projects
+pagetitle: "Projects"
+page-layout: custom
 comments: false
 toc: false
+anchor-sections: false
+body-classes: page-editorial
 execute:
   freeze: false
 ---
 
-This page highlights my first-author research projects and selected collaborative work, along with key academic milestones.
-For a complete list of publications and contributions, see my [Publications](../Publications/publications-page.qmd) or [CV](../cv/cv-page.qmd).
-
 ```{=html}
-<link rel="stylesheet" href="../html/projects.css?v=20261122">
+<link rel="stylesheet" href="../html/projects.css?v=20261208">
+
+<header class="masthead masthead-compact">
+  <div class="masthead-inner">
+    <div class="masthead-kicker">Research Portfolio &middot; KU Leuven &amp; IOTA</div>
+    <h1>Projects &amp; Milestones</h1>
+    <p class="masthead-lead">
+      First-author research projects and selected collaborative work, alongside key academic milestones and honours. For a complete bibliography and citations, see <a href="../Publications/publications-page.html">Publications</a> or my <a href="../cv/cv-page.html">CV</a>.
+    </p>
+  </div>
+</header>
 ```
 
 ```{r tl-projects, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
-library(openxlsx)
 library(dplyr)
 
-projects <- read.xlsx("projects.xlsx")
+read_xlsx_compat <- function(path) {
+  if (requireNamespace("openxlsx", quietly = TRUE)) {
+    openxlsx::read.xlsx(path)
+  } else {
+    as.data.frame(readxl::read_excel(path))
+  }
+}
+
+projects <- read_xlsx_compat("projects.xlsx")
 
 month_abb <- c("Jan","Feb","Mar","Apr","May","Jun",
                "Jul","Aug","Sep","Oct","Nov","Dec")
@@ -39,15 +56,14 @@ slugify <- function(x) {
 laurel_left <- '<svg class="tl-laurel" viewBox="0 0 20 24" aria-hidden="true"><path d="M15.5 22.5 C12.5 21.3, 10.2 19.2, 8.8 16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.2 20.5 C8.8 20.5, 6.2 19.2, 5.8 17 C8.5 16.8, 11 18.2, 12.2 20.5 Z"/><path d="M10.5 17.5 C9.8 15.2, 10.4 13.5, 11.8 12.6 C12.2 14.8, 11.6 16.5, 10.5 17.5 Z"/><path d="M8.2 15.8 C5 15, 3 13, 3.2 10.6 C5.8 11, 7.8 13, 8.2 15.8 Z"/><path d="M9 12.5 C8.5 9.8, 9.5 8, 11.2 7.2 C11.4 9.5, 10.5 11.5, 9 12.5 Z"/><path d="M7.5 10.5 C4.8 9, 3.8 6.5, 4.5 4.2 C7 5, 8.2 7.5, 7.5 10.5 Z"/><path d="M9.5 6.5 C9 3.8, 10.2 2, 12.5 1.5 C12.5 4, 11.2 5.8, 9.5 6.5 Z"/></svg>'
 laurel_right <- '<svg class="tl-laurel" viewBox="0 0 20 24" aria-hidden="true"><g transform="translate(20,0) scale(-1,1)"><path d="M15.5 22.5 C12.5 21.3, 10.2 19.2, 8.8 16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.2 20.5 C8.8 20.5, 6.2 19.2, 5.8 17 C8.5 16.8, 11 18.2, 12.2 20.5 Z"/><path d="M10.5 17.5 C9.8 15.2, 10.4 13.5, 11.8 12.6 C12.2 14.8, 11.6 16.5, 10.5 17.5 Z"/><path d="M8.2 15.8 C5 15, 3 13, 3.2 10.6 C5.8 11, 7.8 13, 8.2 15.8 Z"/><path d="M9 12.5 C8.5 9.8, 9.5 8, 11.2 7.2 C11.4 9.5, 10.5 11.5, 9 12.5 Z"/><path d="M7.5 10.5 C4.8 9, 3.8 6.5, 4.5 4.2 C7 5, 8.2 7.5, 7.5 10.5 Z"/><path d="M9.5 6.5 C9 3.8, 10.2 2, 12.5 1.5 C12.5 4, 11.2 5.8, 9.5 6.5 Z"/></g></svg>'
 
-# Split into Milestones & Honours vs. Research Projects
 is_honour <- !is.na(projects$Category) & projects$Category %in% c("Milestone", "Award")
 honours <- projects[is_honour, , drop = FALSE] |>
   mutate(m_sort = ifelse(is.na(Month), -1L, as.integer(Month))) |>
-  arrange(-Year, -m_sort)
+  arrange(-as.integer(Year), -m_sort)
 
 research <- projects[!is_honour, , drop = FALSE] |>
   mutate(m_sort = ifelse(is.na(Month), -1L, as.integer(Month))) |>
-  arrange(-Year, -m_sort)
+  arrange(-as.integer(Year), -m_sort)
 
 # ── 1. Milestones & Honours Strip ────────────────────────────────────────────
 honour_cards <- vapply(seq_len(nrow(honours)), function(i) {
@@ -57,19 +73,19 @@ honour_cards <- vapply(seq_len(nrow(honours)), function(i) {
 
   card_cls <- if (is_ms) "proj-honour-card proj-honour-milestone" else "proj-honour-card proj-honour-award"
   mon <- if (!is.na(row$Month)) month_abb[as.integer(row$Month)] else ""
-  date_lbl <- trimws(paste(mon, row$Year))
+  date_lbl <- trimws(paste(mon, as.integer(row$Year)))
 
-  title_html <- if (!is.na(row$Link_1) && nzchar(trimws(row$Link_1))) {
-    sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc(trimws(row$Link_1)), esc(row$Title))
+  title_html <- if (!is.na(row$Link_1) && nzchar(trimws(as.character(row$Link_1)))) {
+    sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc(trimws(as.character(row$Link_1))), esc(row$Title))
   } else {
     esc(row$Title)
   }
 
-  venue_html <- if (!is.na(row$Venue) && nzchar(trimws(row$Venue))) {
+  venue_html <- if (!is.na(row$Venue) && nzchar(trimws(as.character(row$Venue)))) {
     sprintf('<div class="proj-honour-venue">%s</div>', esc(row$Venue))
   } else ""
 
-  note_html <- if (!is.na(row$Summary) && nzchar(trimws(row$Summary))) {
+  note_html <- if (!is.na(row$Summary) && nzchar(trimws(as.character(row$Summary)))) {
     sprintf('<div class="proj-honour-note">%s</div>', esc(row$Summary))
   } else ""
 
@@ -77,16 +93,16 @@ honour_cards <- vapply(seq_len(nrow(honours)), function(i) {
   for (k in 1:3) {
     nm  <- row[[paste0("Link_", k, "_name")]]
     url <- row[[paste0("Link_", k)]]
-    if (!is.na(nm) && !is.na(url) && nzchar(trimws(url))) {
+    if (!is.na(nm) && !is.na(url) && nzchar(trimws(as.character(url)))) {
       if (is_ms) {
         link_tags <- paste0(link_tags, sprintf(
           '<a href="%s" target="_blank" rel="noopener" class="proj-laurel-pill">%s%s%s</a>',
-          esc(trimws(url)), laurel_left, esc(nm), laurel_right
+          esc(trimws(as.character(url))), laurel_left, esc(nm), laurel_right
         ))
       } else {
         link_tags <- paste0(link_tags, sprintf(
           '<a href="%s" target="_blank" rel="noopener" class="proj-award-pill">%s</a>',
-          esc(trimws(url)), esc(nm)
+          esc(trimws(as.character(url))), esc(nm)
         ))
       }
     }
@@ -114,11 +130,11 @@ n_pre  <- sum(research$Status %in% c("Preprint", "Upcoming"), na.rm = TRUE)
 
 research_cards <- vapply(seq_len(nrow(research)), function(i) {
   row <- as.list(research[i, ])
-  cat_name <- if (!is.na(row$Category) && nzchar(row$Category)) row$Category else "Methodology"
+  cat_name <- if (!is.na(row$Category) && nzchar(as.character(row$Category))) as.character(row$Category) else "Methodology"
   cat_slug <- slugify(cat_name)
 
-  status_name <- if (!is.na(row$Status) && nzchar(row$Status)) {
-    row$Status
+  status_name <- if (!is.na(row$Status) && nzchar(as.character(row$Status))) {
+    as.character(row$Status)
   } else if (is.na(row$Link_1)) {
     "Upcoming"
   } else {
@@ -128,23 +144,23 @@ research_cards <- vapply(seq_len(nrow(research)), function(i) {
   is_upcoming <- identical(status_slug, "upcoming") || is.na(row$Link_1)
 
   mon <- if (!is.na(row$Month)) month_abb[as.integer(row$Month)] else ""
-  date_lbl <- trimws(paste(mon, row$Year))
+  date_lbl <- trimws(paste(mon, as.integer(row$Year)))
 
-  title_html <- if (!is.na(row$Link_1) && nzchar(trimws(row$Link_1))) {
-    sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc(trimws(row$Link_1)), esc(row$Title))
+  title_html <- if (!is.na(row$Link_1) && nzchar(trimws(as.character(row$Link_1)))) {
+    sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc(trimws(as.character(row$Link_1))), esc(row$Title))
   } else {
     esc(row$Title)
   }
 
-  venue_html <- if (!is.na(row$Venue) && nzchar(trimws(row$Venue))) {
+  venue_html <- if (!is.na(row$Venue) && nzchar(trimws(as.character(row$Venue)))) {
     sprintf('<div class="proj-card-venue">%s</div>', esc(row$Venue))
   } else ""
 
   summary_html <- ""
-  if (!is.na(row$Summary) && nzchar(trimws(row$Summary))) {
+  if (!is.na(row$Summary) && nzchar(trimws(as.character(row$Summary)))) {
     summary_html <- sprintf(
       '<div class="proj-card-summary">%s</div>\n<button type="button" class="proj-expand-btn" onclick="toggleCardSummary(this)">Read more &#9656;</button>',
-      esc(trimws(row$Summary))
+      esc(trimws(as.character(row$Summary)))
     )
   }
 
@@ -152,10 +168,10 @@ research_cards <- vapply(seq_len(nrow(research)), function(i) {
   for (k in 1:3) {
     nm  <- row[[paste0("Link_", k, "_name")]]
     url <- row[[paste0("Link_", k)]]
-    if (!is.na(nm) && !is.na(url) && nzchar(trimws(url))) {
+    if (!is.na(nm) && !is.na(url) && nzchar(trimws(as.character(url)))) {
       link_tags <- paste0(link_tags, sprintf(
         '<a href="%s" target="_blank" rel="noopener" class="proj-link-btn">%s</a>',
-        esc(trimws(url)), esc(nm)
+        esc(trimws(as.character(url))), esc(nm)
       ))
     }
   }
@@ -184,7 +200,7 @@ research_cards <- vapply(seq_len(nrow(research)), function(i) {
   )
 }, character(1))
 
-cat('<div class="column-body-outset">\n')
+cat('<div class="editorial-section">\n')
 cat('<h2 class="proj-section-heading">Milestones &amp; Honours</h2>\n')
 cat('<div class="proj-honours-grid">\n', paste(honour_cards, collapse = "\n"), '\n</div>\n')
 cat('<h2 class="proj-section-heading">Research Projects</h2>\n')

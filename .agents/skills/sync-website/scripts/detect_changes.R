@@ -4,8 +4,17 @@
 
 suppressPackageStartupMessages({
   library(jsonlite)
-  library(openxlsx)
 })
+
+read_xlsx_compat <- function(path, sheet = 1) {
+  if (requireNamespace("openxlsx", quietly = TRUE)) {
+    openxlsx::read.xlsx(path, sheet = sheet)
+  } else {
+    df <- as.data.frame(readxl::read_excel(path, sheet = sheet))
+    names(df) <- make.names(names(df))
+    df
+  }
+}
 
 args <- commandArgs(trailingOnly = TRUE)
 update_state <- "--update-state" %in% args
@@ -68,11 +77,17 @@ run_git <- function(git_args) {
 collect_watched_files <- function() {
   candidates <- c(
     "_quarto.yml", "_variables.yml", "index.qmd", "404.qmd", ".gitignore",
+    ".github/workflows/weekly-publish.yml",
     "license/index.qmd",
     "projects/projects-page.qmd", "projects/projects.xlsx",
     "speaking/speaking-page.qmd", "speaking/conferences.xlsx", "speaking/geocache.csv",
     "Publications/publications-page.qmd",
     "software/software-page.qmd",
+    "scripts/sync-publications.ts",
+    "assets/collab-map.js",
+    "assets/talks-map.js",
+    "templates/publications.ejs",
+    "data/profile.yml", "data/publications_config.yml", "data/publications_manual.yml",
     list.files("resources", full.names = TRUE, recursive = FALSE),
     list.files("cv", pattern = "\\.(bib|qmd|csl|lua|md)$", full.names = TRUE),
     list.files("html", pattern = "\\.(css|scss|html|lua)$", full.names = TRUE),
@@ -213,6 +228,7 @@ categorize_file <- function(p) {
   if (grepl("^cv/.*\\.(qmd|csl|lua)$", pl))       return("CV Sources (cv/)")
   if (grepl("^html/", pl))                        return("Styles & Head Meta (html/)")
   if (grepl("^img/", pl))                         return("Images & Branding (img/)")
+  if (grepl("^(data|scripts|templates|assets)/", pl)) return("Publications Sync, Map & Templates (data/scripts/assets/templates)")
   if (grepl("\\.qmd$", pl) || grepl("^(_quarto\\.yml|_variables\\.yml)$", pl)) return("Pages & Site Config (.qmd/.yml)")
   "Other Workspace Files"
 }
@@ -290,7 +306,7 @@ read_xlsx_safe <- function(path, sheet = 1) {
   tmp <- copy_safe_temp(path)
   if (is.null(tmp)) return(NULL)
   on.exit(unlink(tmp), add = TRUE)
-  suppressWarnings(tryCatch(read.xlsx(tmp, sheet = sheet), error = function(e) NULL))
+  suppressWarnings(tryCatch(read_xlsx_compat(tmp, sheet = sheet), error = function(e) NULL))
 }
 
 extract_bib_titles <- function(path) {

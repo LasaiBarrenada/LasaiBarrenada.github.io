@@ -1,0 +1,84 @@
+name: Weekly Website Update & Publish
+
+on:
+  schedule:
+    # Runs every Tuesday at 06:00 UTC
+    - cron: "0 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Install TinyTeX for PDF CV
+        run: quarto install tinytex
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::rmarkdown
+            any::knitr
+            any::dplyr
+            any::readxl
+            any::jsonlite
+            any::curl
+            any::xml2
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Render PDF CV
+        env:
+          SKIP_PUB_SYNC: "1"
+        run: |
+          quarto render cv/CV.qmd --output cv.pdf
+          cp cv.pdf "$RUNNER_TEMP/cv.pdf"
+          cp cv.pdf cv/cv.pdf
+
+      - name: Render full website (fresh OpenAlex sync)
+        env:
+          FORCE_PUB_SYNC: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          quarto render
+          cp "$RUNNER_TEMP/cv.pdf" cv/cv.pdf
+          cp "$RUNNER_TEMP/cv.pdf" _site/cv/cv.pdf
+
+      - name: Verify built site
+        run: Rscript .agents/skills/sync-website/scripts/verify_site.R
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

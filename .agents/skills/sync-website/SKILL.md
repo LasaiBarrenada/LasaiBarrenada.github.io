@@ -14,6 +14,7 @@ description: >-
 Rebuild and synchronize the entire academic Quarto site from manually edited source files, verifying everything locally and stopping before `git commit` or `quarto publish gh-pages`.
 
 > Read `MAINTENANCE.md` before editing any site file (mandatory repo rule), and consult [references/source-mapping.md](./references/source-mapping.md) whenever propagating spreadsheet, BibTeX, CV, or CSS changes.
+> The separate weekly GitHub Actions workflow deploys directly to Pages; it does not change this skill's local stop-before-publishing rule or update the `gh-pages` branch.
 
 ---
 
@@ -47,16 +48,16 @@ Apply only the updates warranted by the detected changes, following [references/
    - Sync new eligible first-author papers from `Curriculum.xlsx` (`Papers` sheet) into `projects/projects.xlsx` without overwriting existing hand-written `Summary` prose, `OSF_ID` values, or `Milestone`/`Award` rows.
    - Link any newly added slides or posters in `resources/` inside `speaking/conferences.xlsx` using `https://github.com/LasaiBarrenada/LasaiBarrenada.github.io/blob/main/resources/<URL-encoded-filename>`. Do **not** add `resources/` to `_quarto.yml` `project: resources:`.
    - Keep `Type` (`Oral`, `Poster`, or blank for upcoming), `Year`, `Month`, and `Location` clean in `speaking/conferences.xlsx`. If a new city lacks coordinates offline, `speaking/speaking-page.qmd` will geocode it into `speaking/geocache.csv` on render.
-2. **Publications & BibTeX (`cv/peer_bib_auto.bib`, `cv/other_bib_auto.bib`, `cv/peer_bib.bib`, `cv/other_bib.bib`)**:
+2. **Publications & BibTeX (`data/publications_config.yml`, `data/publications_manual.yml`, `scripts/sync-publications.ts`, `assets/collab-map.js`, `cv/peer_bib.bib`)**:
    - **NEVER manually edit `cv/peer_bib.bib` or any other `cv/*.bib` file** — all `.bib` files are Zotero-managed. If `detect_changes.R` flags published DOIs in `Curriculum.xlsx` or entries in `cv/peer_bib_auto.bib` missing from `cv/peer_bib.bib`, include an advisory reminder in your final report asking the user to re-export from Zotero.
-   - `Publications/publications-page.qmd` resolves truncated Google Scholar author lists automatically from `peer_bib_auto.bib` → `other_bib_auto.bib` → `peer_bib.bib` → OpenAlex → Scholar; check if any new collaborator variant needs a `manual_corrections` entry.
+   - `Publications/publications-page.qmd` is powered by the Deno pre-render script `scripts/sync-publications.ts` (OpenAlex primary + ORCID fallback + `data/publications_manual.yml` for newly published papers not yet indexed under Lasai's ORCID), generating `data/publications.yml`, `data/collaborations.json`, `data/collaborations-data.js`, `data/profile_metrics.json`, and metrics in `_variables.yml`. Use `$env:FORCE_PUB_SYNC="1"` to bypass the 30-min local cache, or `$env:SKIP_PUB_SYNC="1"` for offline renders.
 3. **Dual CVs (`cv/CV.qmd` and `cv/cv-page.qmd`)**:
-   - Keep Experience, Education, Awards & Prizes, Peer Review counts/journals (from `Curriculum.xlsx` `Reviews`), Fellowships, Grants, and Memberships aligned in **both** `cv/CV.qmd` (PDF) and `cv/cv-page.qmd` (HTML). (Conference Presentations and Publications load dynamically from `speaking/conferences.xlsx` and `peer_bib.bib`.)
+   - Keep the profile subtitle (`jobtitle` metadata in the PDF source), Experience, Education, Awards & Prizes, Peer Review counts/journals (from `Curriculum.xlsx` `Reviews`), Grants, Professional Memberships, and Scientific Memberships and Service (including STRATOS, ISCB, FEPS YAN, and editorial appointments) aligned in **both** `cv/CV.qmd` (PDF) and `cv/cv-page.qmd` (HTML). The PDF header places the subtitle below the author name; layout is in `cv/_extensions/mps9506/quarto-cv/quarto-cv.tex`, and margins are set in `cv/CV.qmd`. (Conference Presentations and Publications load dynamically from `speaking/conferences.xlsx` and `peer_bib.bib`.)
 4. **Custom CSS cache-busters (`html/*.css`)**:
-   - Whenever `landing_page_styles.css`, `projects.css`, `timeline.css`, or `software.css` changes, bump `?v=YYYYMMDD` on its `<link>` tag in `index.qmd`, `projects/projects-page.qmd`, `speaking/speaking-page.qmd`, or `software/software-page.qmd`.
+   - Whenever `landing_page_styles.css`, `projects.css`, `timeline.css`, or `software.css` changes, bump `?v=YYYYMMDD` on its `<link>` tag in `index.qmd`, `projects/projects-page.qmd`, `speaking/speaking-page.qmd`, or `software/software-page.qmd`. (`html/editorial.css` is loaded site-wide via `_quarto.yml`.)
 5. **Global date & navigation (`_variables.yml`, `_quarto.yml`)**:
-   - Update `_variables.yml` (`last_updated: "<Month> <YYYY>"`) if the current month/year changed.
-   - Keep `search: false` and `- "html/*.css"` intact in `_quarto.yml`.
+   - Update `_variables.yml` (`last_updated: "<Month> <YYYY>"`) if the current month/year changed (`scripts/sync-publications.ts` preserves `last_updated` while refreshing OpenAlex publication metrics).
+   - Keep `search: false`, `pre-render: [scripts/sync-publications.ts]`, and `- "html/*.css"` intact in `_quarto.yml`.
 
 ---
 
@@ -68,14 +69,14 @@ Apply only the updates warranted by the detected changes, following [references/
    ```
    Verify `cv/cv.pdf` updated before full-site assembly (so `cv/cv-page.qmd` copies the fresh `cv.pdf` resource into `_site/cv/cv.pdf`).
 2. **Clear stale `_freeze/` only if needed**:
-   - `projects-page.qmd`, `speaking-page.qmd`, `software-page.qmd`, `Publications/publications-page.qmd`, and `cv/cv-page.qmd` have `freeze: false` and always re-execute.
+   - `projects-page.qmd`, `speaking-page.qmd`, `software-page.qmd`, and `cv/cv-page.qmd` have `freeze: false` and always re-execute; `Publications/publications-page.qmd` uses a Quarto EJS listing (`templates/publications.ejs`) backed by `data/publications.yml` and `data/collaborations-data.js` regenerated by `scripts/sync-publications.ts` on `pre-render`.
    - Delete `_freeze/<page>/` only if you modified R code on another frozen page.
 3. **Rebuild the whole website**:
    ```bash
    quarto render
    ```
    - Never pass multiple `.qmd` paths in one `quarto render a.qmd b.qmd` call (Quarto overwrites the earlier output). If `quarto preview` causes a `site_libs/` race during `quarto render`, render modified pages one at a time or pause `quarto preview`.
-   - Expect `Publications` (Google Scholar + OpenAlex), `Software` (GitHub + KU Leuven GitLab + OSF), and `Speaking` (ArcGIS if uncached cities) to require network access.
+   - Expect `scripts/sync-publications.ts` (OpenAlex / ORCID, cached 30 min), `Software` (GitHub + KU Leuven GitLab + OSF), and `Speaking` (ArcGIS if uncached cities) to require network access unless skipped (`SKIP_PUB_SYNC=1`).
 
 ---
 
@@ -87,7 +88,7 @@ Run the automated verification suite across `_site/`:
 Rscript .agents/skills/sync-website/scripts/verify_site.R
 ```
 
-Fix any `FAIL` reported (e.g., missing HTML/PDF output, mismatched `cv/cv.pdf` vs `_site/cv/cv.pdf`, Pandoc 4-space escaped HTML tags, missing `?v=` CSS links, geocoding `NA`s, or co-author count mismatches), re-render the affected target, and re-run `verify_site.R` until it exits with code `0`.
+Fix any `FAIL` reported (e.g., missing HTML/PDF output, mismatched `cv/cv.pdf` vs `_site/cv/cv.pdf`, Pandoc 4-space escaped HTML tags, missing `?v=` CSS links, geocoding `NA`s, or collaboration map / publication integrity errors), re-render the affected target, and re-run `verify_site.R` until it exits with code `0`.
 
 ---
 

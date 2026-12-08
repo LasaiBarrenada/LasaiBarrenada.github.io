@@ -1,77 +1,55 @@
 /*-- scss:defaults --*/
 
-@import url('https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800&display=swap');
+// Editorial Academic Blue palette — crisp architectural edition for KU Leuven / Lasai Barreñada
+$paper: #F5F8FA;
+$surface: #FFFFFF;
+$stone: #EAF0F5;
+$rule: #D6E0E9;
+$ink: #131B24;
+$ink-body: #2A3542;
+$ink-muted: #58687A;
+$accent: #1B4D7E;
+$accent-dark: #12375C;
+$accent-soft: #E9F1F8;
+$accent-border: #B5CEE3;
 
-$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
-$headings-font-family:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$primary: $accent;
+$secondary: $ink-muted;
 
-/* From https://github.com/andrewheiss/ath-quarto/blob/main/html/ath.scss */
+$body-bg: $surface;
+$body-color: $ink-body;
+$link-color: $accent;
+$link-hover-color: $accent-dark;
 
-$white:    #ffffff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #868e96 !default;
-$gray-700: #495057 !default;
-$gray-800: #373a3c !default;
-$gray-900: #212529 !default;
-$black:    #000000 !default;
+$font-family-sans-serif: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+$headings-color: $ink;
+$headings-font-weight: 600;
 
-$myblue:  #007BFF !default;
-$blue:    #2780e3 !default;
-$indigo:  #6610f2 !default;
-$purple:  #170C3A !default;
-$pink:    #A52C60 !default;
-$red:     #CF4446 !default;
-$orange:  #E6AA04 !default;
-$light-orange:  #FB9E07 !default;
-$old-orange: #EE6A24 !default;
-$yellow:  #F6D645 !default;
-$green:   #118230 !default;
-$teal:    #20c997 !default;
-$cyan:    #3093CF !default;
+$navbar-bg: $surface;
+$navbar-fg: $ink;
+$navbar-hl: $accent;
 
-$primary:   $myblue!default;
-$secondary: $gray-700 !default;
-$success:   $green !default;
-$info:      $cyan !default;
-$warning:   $myblue !default;
-$danger:    $red !default;
-$light:     $gray-400 !default;
-$dark:      $black !default;
+$footer-bg: $paper;
+$footer-fg: $ink-muted;
 
+$border-radius: 0.25rem;
+$border-radius-lg: 0.3rem;
 
-$--bs-navbar-color: #fff !default;
+$code-bg: $stone;
+$code-color: $ink;
 
-// Links
-$link-color: $myblue !default;
-$link-decoration: none !default;
-$link-hover-color: $myblue !default;
-$link-hover-decoration: underline !default;
-
-// Footer
-$footer-bg: $gray-900 !default;
-$footer-fg: $gray-300 !default;
-
-// Inline code
-$code-bg: $gray-200 !default;
-$code-color: $gray-900 !default;
-
-// TOC
-$toc-color: $myblue;
-$toc-font-size: 1em;
-
-// Code copy
-$btn-code-copy-color-active: $myblue !default;
-
+$toc-color: $accent;
+$toc-font-size: 0.92rem;
 
 /*-- scss:rules --*/
 
-/* Extra breathing room between navbar and page content */
-#title-block-header {
-  margin-top: 2rem;
+body {
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  color: $ink-body;
+  background-color: $surface;
 }
 
 main {
@@ -79,69 +57,105 @@ main {
   margin-bottom: 0;
 }
 
-pre.text, pre.sourceCode, .cell-output pre {
-    font-size: 0.775em;
-}
-
-.navbar-nav.navbar-nav-scroll.ms-auto {
-    flex-direction: row;
-}
-
-.sidebar nav[role="doc-toc"]>ul li a {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-}
-
 .navbar {
-  z-index: 0;
-  background: black;
-  /*background: linear-gradient(90deg, rgba(0, 97, 242, 1) 0%, rgba(105, 0, 199, 1) 100%);*/
-}
+  background-color: $surface !important;
+  border-bottom: 1px solid $rule !important;
+  box-shadow: none !important;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
 
-.fixed-top {
- z-index:1000; 
-}
+  .navbar-brand {
+    font-family: $headings-font-family;
+    font-weight: 600;
+    font-size: 1.18rem;
+    letter-spacing: -0.015em;
+    color: $ink !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
 
-.navbar-dark .navbar-nav .nav-link {
-  z-index:0;
-  color: #fff;
-}
+  .navbar-title {
+    color: $ink !important;
+    font-family: $headings-font-family;
+    font-weight: 600;
+  }
 
-.nav-link {
-  color: #fff;
-}
+  .navbar-logo {
+    max-height: 32px !important;
+    width: auto !important;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 0;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
 
-.navbar-dark:hover .navbar-nav:hover .nav-link:hover{
-  z-index: 0;
-  color: $myblue !important;
-}
+  .nav-link {
+    font-family: $font-family-sans-serif;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: $ink-muted !important;
+    padding: 0.34rem 0.62rem !important;
+    margin: 0 0.14rem;
+    border-radius: 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 
-.navbar-title {
-  color: #fff;
-  z-index: 10;
-}
+    &:hover {
+      color: $ink !important;
+      background-color: transparent;
+      border-bottom-color: $rule;
+    }
 
-.navbar-logo {
-  max-height: 44px !important;
-  margin-right: 0.3rem !important;
-}
+    &.active {
+      color: $accent !important;
+      background-color: transparent;
+      border-bottom-color: $accent;
+      font-weight: 600;
+    }
+  }
 
-.navbar-brand {
-  gap: 0.1rem;
+  .navbar-nav.navbar-nav-scroll.ms-auto {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.1rem;
+
+    .nav-link {
+      font-size: 1.04rem;
+      padding: 0.32rem 0.5rem !important;
+      margin: 0;
+      border-bottom: none;
+      border-radius: 3px;
+      color: $ink-muted !important;
+
+      &:hover {
+        color: $accent !important;
+        background-color: $accent-soft;
+        border-bottom-color: transparent;
+      }
+    }
+  }
+
+  .navbar-toggler {
+    border-color: $rule;
+    border-radius: 4px;
+    color: $ink;
+  }
 }
 
 @media (max-width: 991.98px) {
-  /* 991.98px = Bootstrap lg breakpoint – where Quarto collapses the navbar */
   .navbar-logo {
-    max-height: 28px !important;
+    max-height: 26px !important;
+    width: auto !important;
+    height: 26px !important;
   }
 
-  /* Logo flush left, hamburger flush right.
-     flex-wrap: wrap lets the collapse drop to a second row. */
+  /* Logo flush left, hamburger flush right; flex-wrap: wrap lets the collapse drop to a full second row */
   .navbar > .container-fluid {
     flex-wrap: wrap;
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
   }
 
   .navbar-brand {
@@ -149,6 +163,8 @@ pre.text, pre.sourceCode, .cell-output pre {
     margin-left: 0 !important;
     margin-right: auto !important;
     flex-shrink: 0;
+    font-size: 1.02rem;
+    gap: 0.45rem;
   }
 
   .navbar-toggler {
@@ -158,226 +174,80 @@ pre.text, pre.sourceCode, .cell-output pre {
     flex-shrink: 0;
   }
 
-  /* Collapse content takes full width on its own row */
   .navbar-collapse {
     order: 2;
     flex-basis: 100%;
+    padding-top: 0.55rem;
   }
 
-  /* Let social icons wrap instead of staying in a single row */
   .navbar-nav.navbar-nav-scroll.ms-auto {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: flex-start;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid $rule;
   }
 }
 
-.quarto-grid-item img.thumbnail-image {
-                height: 100%;
-                object-fit: contain;
-        }
+.nav-footer {
+  font-size: 0.83rem;
+  color: $ink-muted !important;
+  background-color: $paper !important;
+  border-top: 1px solid $rule !important;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  min-height: 3em;
 
-// Blog
-.blog {
-    .blog-entry {
-        display: flex;
-        flex-direction: row;
-        //font-family: $headings-font-family;
-        line-height: 1.3;
-        margin-bottom: 1.5em;
-        column-gap: 1em;
+  a {
+    color: $ink-body !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 
-        .metadata {
-            flex: 0 0 8%;
-        }
-
-        .body {
-            flex: 1 1 auto;
-        }
-
-        .thumbnail {
-            flex: 0 0 25%;
-
-            img {
-                max-height:120px;
-                object-fit: cover;
-                width: 100%;
-            }
-        }
-
-        .title {
-            font-weight: 500;
-            font-size: 1.3em;
-            margin-bottom: 0.2em;
-            line-height: 1.2;
-        }
-
-        .description {
-            font-weight: 300;
-            font-size: 1em;
-            margin-bottom: 0.3em;
-        }
-
-        .date {
-            font-weight: 300;
-            font-size: 0.85em;
-            margin-top: 0.3em;
-            text-align: right;
-        }
-
-        .post-categories {
-            display: flex;
-            flex-wrap: wrap;
-            row-gap: 0.4em;
-            column-gap: 0.4em;
-            margin: 0.5em 0;
-
-            .post-category {
-                color: $gray-600;
-                border: 1px solid $gray-500;
-                border-radius: 0.25rem;
-                text-transform: uppercase;
-                font-size: 0.65em;
-                padding: 0.15em 0.5em;
-                cursor: pointer;
-            }
-        }
+    &:hover {
+      color: $accent !important;
     }
-}
+  }
 
-#title-block-header.quarto-title-block.default .description, .title{
-  color:$white;
-}
+  .faux-block {
+    display: block;
+    padding-bottom: 0.28em;
+  }
 
-#title-block-header.quarto-title-block.default .title, 
-#title-block-header.quarto-title-block.default .code-tools-button p::before,
-#title-block-header.quarto-title-block.default .code-tools-button i::before
-{
-  color: $myblue;
-}
-
-#quarto-content>* {
-  padding: 0;
-}
-
-.blog-post {
-    .quarto-title .quarto-categories {
-        margin-top: 1.5em;
-        color: $white;
-
-        .quarto-category {
-            background-color: shift-color($purple, -25%);
-            border-color: shift-color($purple, -45%);
-            color: $white;
-            font-size: 0.65em;
-            opacity: 1;
-        }
-    }
-}
-
-#quarto-margin-sidebar {
-    .quarto-listing-category-title {
-        margin-left: 0.5em;
-    }
-
-    .quarto-listing-category {
-        //font-family: $toc-font-family;
-        font-weight: 300;
-        font-size: 1em;
-        line-height: 1.1;
-        padding-left: 0.6rem;
-        margin-left: 0.5em;
-        border-left: 1px solid $gray-200;
-
-        .category {
-            padding-bottom: 0.5rem;
-        }
-
-        .active {
-            font-weight: 400;
-            color: $myblue;
-        }
-
-        .quarto-category-count {
-            font-weight: 200;
-            font-size: 0.8em;
-            color: $gray-600;
-        }
-    }
-}
-
-.code-tools-button {
-    position: relative;
-    left: 5em;
+  .nav-footer-center {
+    text-align: center;
+    position: inherit;
+    margin-top: 0;
 
     @media (max-width: map-get($grid-breakpoints, md)) {
-        left: 0;
+      margin-top: 0.4em;
+      margin-bottom: 0.9em;
     }
-}
+  }
 
-.nav-footer {
-    align-items: flex-start;  // Align all flex items to the top
-    flex-wrap: wrap;
-    border: 0 !important;
-    min-height: 3em;
-    //font-family: $footer-font-family;
+  .nav-footer-left,
+  .nav-footer-right,
+  .nav-footer-center {
+    text-align: center;
+    width: 100%;
+    min-height: 1.6em;
+  }
 
-    a {
-        color: $myblue;
-    }
-
-    .faux-block {
-        display: block;
-        padding-bottom: 0.4em;
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    .nav-footer-left {
+      text-align: left;
     }
 
-    // In the default Quarto template, .nav-footer-center has position: absolute 
-    // turned on, which makes the div not be a flex item
-    // This changes that so that it *is* a flex item
-    .nav-footer-center {
-        text-align: center;
-        position: inherit;
-        margin-top: 0;
-
-        @media (max-width: map-get($grid-breakpoints, md)) {
-            margin-top: 0.5em;
-            margin-bottom: 1.5em;
-        }
+    .nav-footer-right {
+      text-align: right;
     }
 
-    // When the screen is medium or smaller, make each footer chunk be 100% width 
-    // and centered; otherwise make them be 33% width and left/right/centerd
     .nav-footer-left,
     .nav-footer-right,
     .nav-footer-center {
-        text-align: center;
-        width: 100%;
-        min-height: 2em;
+      flex: 1 1 33%;
     }
-
-    @media (min-width: map-get($grid-breakpoints, md)) {
-        .nav-footer-left {
-            text-align: left;
-        }
-
-        .nav-footer-right {
-            text-align: right;
-        }
-
-        .nav-footer-left,
-        .nav-footer-right,
-        .nav-footer-center {
-            flex: 1 1 33%;
-        }
-    }
-}
-
-.tip-thanks p{
-  font-size: 0.8em;
-  color: gray;
-  font-style: italic;
-}
-
-#news p a{
-  color: $myblue;
+  }
 }

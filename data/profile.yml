@@ -1,0 +1,36 @@
+# =============================================================================
+# Researcher Profile — Single Source of Truth
+# =============================================================================
+# Used by scripts/sync-publications.ts for automatic OpenAlex + ORCID
+# publication syncing, citation metrics, and co-authorship network construction.
+
+- name: "Lasai Barreñada"
+  display_name: "Lasai Barreñada, PhD"
+  full_name: "Lasai Barreñada Taleb"
+  role: "FWO Postdoctoral Fellow · Clinical Prediction Model Researcher"
+  short_role: "Postdoctoral Fellow"
+  section: "researcher"
+  affiliation: "Department of Development and Regeneration · IOTA Group · KU Leuven"
+  location: "Leuven, Belgium"
+  email: "lasai.barrenadataleb@kuleuven.be"
+  orcid: "0000-0001-8020-0210"
+  github: "https://github.com/LasaiBarrenada"
+  gitlab: "https://gitlab.kuleuven.be/u0158158"
+  osf: "https://osf.io/user/pgkjv"
+  scholar: "https://scholar.google.com/citations?user=uPOL3NkAAAAJ&hl=en"
+  linkedin: "https://www.linkedin.com/in/lasaib/"
+  website: "https://lasaibarrenada.github.io/"
+  image: "img/lasai_headshot.png"
+  aliases:
+    - "Lasai Barreñada"
+    - "Lasai Barrenada"
+    - "Lasai Barreñada Taleb"
+    - "Lasai Barreñada-Taleb"
+    - "Lasai Barrenada Taleb"
+    - "Lasai Barrenada-Taleb"
+    - "L. Barreñada"
+    - "L Barreñada"
+    - "L. Barrenada"
+    - "L Barrenada"
+    - "Barreñada, Lasai"
+    - "Barrenada, Lasai"

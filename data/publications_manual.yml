@@ -1,0 +1,19 @@
+# =============================================================================
+# Manual Publications (Forthcoming / Recently Published Not Yet Linked on ORCID)
+# =============================================================================
+# Entries here are merged with OpenAlex / ORCID results and automatically
+# deduplicated by DOI or normalized title once OpenAlex indexes the work.
+
+- title: "The Fundamental Problem of Risk Prediction for Individuals: Health AI, Uncertainty, and Personalized Medicine"
+  date: "2026-11-20"
+  year: 2026
+  authors: "Lasai Barreñada, Ewout W. Steyerberg, Dirk Timmerman, Doranne Thomassen, Laure Wynants, Ben Van Calster"
+  journal: "Journal of Clinical Epidemiology"
+  doi: "10.1016/j.jclinepi.2026.112596"
+  url: "https://doi.org/10.1016/j.jclinepi.2026.112596"
+  oa_url: "https://arxiv.org/abs/2506.17141"
+  cited_by: 4
+  work_type: "article"
+  topics:
+    - "Uncertainty & Machine Learning"
+    - "Ovarian Cancer & IOTA"

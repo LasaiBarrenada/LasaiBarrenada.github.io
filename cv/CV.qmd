@@ -10,7 +10,7 @@ address: "Herestraat 49, Leuven 3000, Belgium"
 email: lasai.barrenadataleb@kuleuven.be
 fontsize: 9pt
 fontfamily: ebgaramond-maths 
-geometry: "top=0.8cm, bottom=0.8cm, left=1.5cm, right=1.5cm" 
+geometry: "top=1.5cm, bottom=1.5cm, left=1.8cm, right=1.8cm"
 colorlinks: true
 linkcolor: NavyBlue
 urlcolor: NavyBlue
@@ -24,14 +24,14 @@ web: lasaibarrenada.github.io
 fontawesome: yes
 nocite: '@*'
 bibliography: 
-  peer: peer_bib.bib
+  peer: peer_bib_auto.bib
   other: other_bib.bib
 validate-yaml: false
 csl: nature_bold.csl
 filters:
   - path: highlight-author.lua
     at: post-quarto
-profile: "FWO Postdoctoral Fellow in clinical prediction models at KU Leuven."
+jobtitle: "Clinical Prediction Model Researcher"
 ---
 
 # Professional Experience
@@ -89,8 +89,15 @@ Conducted more than 30 peer reviews for **Statistics in Medicine**, **Ultrasound
 # Conference Presentations
 
 ```{r cv-pdf-conferences, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
-library(openxlsx)
 library(dplyr)
+
+read_xlsx_compat <- function(path) {
+  if (requireNamespace("openxlsx", quietly = TRUE)) {
+    openxlsx::read.xlsx(path)
+  } else {
+    as.data.frame(readxl::read_excel(path))
+  }
+}
 
 conf_path <- if (file.exists("../speaking/conferences.xlsx")) {
   "../speaking/conferences.xlsx"
@@ -98,8 +105,8 @@ conf_path <- if (file.exists("../speaking/conferences.xlsx")) {
   "speaking/conferences.xlsx"
 }
 
-confs <- read.xlsx(conf_path) |>
-  arrange(-Year, -Month)
+confs <- read_xlsx_compat(conf_path) |>
+  arrange(-as.integer(Year), -as.integer(Month))
 
 for (i in seq_len(nrow(confs))) {
   r <- confs[i, ]
@@ -143,13 +150,12 @@ for (i in seq_len(nrow(confs))) {
 
 International Society of Ultrasound in Obstetrics and Gynecology (ISUOG), International Ovarian Tumour Analysis group (IOTA), International Biometric Society (IBS), International Society For Clinical Biostatistics (ISCB) 
 
-# Fellowships
+# Scientific Memberships and Service
 
-- [**STRATOS**](https://www.stratos-initiative.org/) early career adjunct member
-
-- [**ISCB early career biostatistician**](https://iscb.international/early-career-biostatisticians/) committee Chair
-
-- **FEPS Young Academics Network** 10th cycle
+- [STRATOS](https://www.stratos-initiative.org/) Early Career Adjunct Member
+- Chair, [ISCB Early Career Biostatisticians Committee](https://iscb.international/early-career-biostatisticians/)
+- FEPS Young Academics Network (YAN) Fellow, 10th cycle
+- Associate Editor, *Diagnostic and Prognostic Research* (2026-2028)
 
 # Grants
 
